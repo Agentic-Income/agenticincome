@@ -1,4 +1,100 @@
 {
+  "blueprint_preview_boundary": {
+    "author": "Codex (OpenAI)",
+    "created_at": "2026-11-04",
+    "revision": 3,
+    "source_revision": "5bf2299dc616acbe6567396f4afeb83c78add82d",
+    "source_finding": "Vercel 01M6J55D5BAMAXNA2W773AVTB1: full paid CSV in public preview",
+    "scope": "Serialized preview content and sample badge; existing inspector composition and behavior retained.",
+    "direction": "Protected by default, explicit public samples/specifications, whitespace-independent content caps and contiguous source samples; one CSV count sets both badge and prefix length.",
+    "alternative_rejected": "Complete-file equality and raw line counts allow near-complete, byte-heavy or whitespace-padded protected previews. These fail before replacing the last safe manifest.",
+    "artifacts": [
+      "scripts/build-pack-manifests.mjs",
+      "lib/pack-manifests.ts",
+      "products/blueprint/previews/recurring-payer-catalog.sample.csv",
+      "tests/blueprint-payload-contract.test.mjs"
+    ],
+    "checks": [
+      {
+        "name": "preview-regressions",
+        "status": "pass",
+        "evidence": "Native Windows Node24.22.1:10 Blueprint/PackInspector tests pass,0failures/skips. Before refinement8passed/2failed. Added interior-whitespace inflation, future unclassified short-file refusal, non-CSV reordered sample refusal, valid leading sample and explicit public opt-out controls. Each rejection retains safe output."
+      },
+      {
+        "name": "payload-integrity",
+        "status": "pass",
+        "evidence": "Generator output has zero canonical drift; all7paid deliverables, catalog, checksums, current public excerpts and their metadata are unchanged. No dependency, price or checkout change."
+      },
+      {
+        "name": "new-source-release-checks",
+        "status": "pending",
+        "evidence": "Exact new-head provider review, CI/build and Vercel Security Review are pending. Previous head5bf2299 passed CI41833633931 and actual Anthropic WARN/no blockers; those results do not verify this new revision."
+      },
+      {
+        "name": "preview-visual",
+        "status": "pending",
+        "evidence": "Vercel Authentication prevents the prior unauthenticated fetch. Native vercel curl can generate a project bypass secret, so it was not used. No share link, bypass secret or auth setting was changed; no rendered inspection is claimed."
+      }
+    ],
+    "decision": "draft-review",
+    "known_risks": [
+      "Ratio caps prevent accidental overexposure; they are not buyer access control or a guarantee of secrecy.",
+      "Existing explicit public specifications and Private Intel sample classification are retained. Future public exceptions require deliberate classification.",
+      "Multiline CSV sample semantics and earlier Windows autocrlf/LF-test behavior remain separate limits.",
+      "Protected preview has no rendered/visual pass. Production, checkout, price/auth changes stay human-gated."
+    ],
+    "revision_history": [
+      {
+        "author": "Codex (OpenAI)",
+        "created_at": "2026-11-04",
+        "revision": 1,
+        "source_revision": "e427da72ce2a3ca28777ca87658c29fab12692ef",
+        "source_finding": "Vercel 01M6J55D5BAMAXNA2W773AVTB1: full paid CSV in public preview",
+        "scope": "Serialized preview content and sample badge; existing inspector composition and behavior retained.",
+        "direction": "An explicitly chosen two-row CSV sample plus a fail-closed generator guard.",
+        "alternative_rejected": "Generic fixed-line truncation can expose future short protected deliverables in full.",
+        "artifacts": [
+          "scripts/build-pack-manifests.mjs",
+          "lib/pack-manifests.ts",
+          "products/blueprint/previews/recurring-payer-catalog.sample.csv",
+          "tests/blueprint-payload-contract.test.mjs"
+        ],
+        "checks": [
+          {
+            "name": "preview-data-boundary",
+            "status": "pass",
+            "evidence": "Native Windows Node 24.22.1: 8 Blueprint/PackInspector tests pass, zero failures/skips. The private pre-repair source passed 4 existing checks and failed both new boundary regressions."
+          },
+          {
+            "name": "generator-and-paid-integrity",
+            "status": "pass",
+            "evidence": "Repeated generation has zero drift. All seven paid deliverables retain their original bytes and checksums. Complete free samples remain allowed; short, empty and padded protected files fail closed."
+          },
+          {
+            "name": "separate-functional-review",
+            "status": "pass",
+            "evidence": "Hosted session cecbb066-3785-4554-ad53-5179e2d5c70d independently passed 6 Blueprint and 2 PackInspector tests on Linux Node 22.23.4. Unknown underlying provider; no qualifying provider receipt. Actual review and patch identity limits are recorded on PR #121."
+          },
+          {
+            "name": "new-revision-release-checks",
+            "status": "pending",
+            "evidence": "Frozen type/build, preview screenshots, Vercel security rescan and independent-provider review have not passed for this new branch. Historical green entries in this file do not establish those results."
+          },
+          {
+            "name": "broader-Windows-base-comparison",
+            "status": "partial",
+            "evidence": "Candidate 195 passed/3 failed; frozen base 193 passed/3 failed. Same existing MCP dependency-loading and Windows CLI path failures. Focused new boundary tests pass; no full-suite pass claimed."
+          }
+        ],
+        "decision": "draft-review",
+        "known_risks": [
+          "Limiting the public excerpt supplies no buyer authorization or repository access control.",
+          "The original Antigravity branch and paid delivery files remain unchanged; this is a separate proposed security fix.",
+          "Production promotion, checkout activation and money operations remain human-gated."
+        ]
+      }
+    ]
+  },
   "version": "2026-07-10",
   "task": "Reposition and implement AgenticIncome as the canonical revenue engine with scoped Agent-as-a-Service, digital products, open-source proof, and reader-first research.",
   "surface": "AgenticIncome homepage, offer system, navigation, metadata, and production governance",
@@ -98,12 +194,7 @@
       "evidence": "The workflow links executable source, states the human publish gate, and disclaims customer/revenue proof. Unwired intake records subscribe_unwired, unsupported ranking/income claims are removed, and privacy/404/security contracts are regression-tested."
     }
   ],
-  "score": {
-    "total": 28,
-    "max": 30,
-    "notes": "First read 5, brand fit 4, craft 4, accessibility/responsive/reduced motion 5, factual/provenance integrity 5, intended-surface usefulness 5."
-  },
-  "decision": "ship",
+  "decision": "draft-review",
   "known_risks": [
     "Online intake, paid checkout, and analytics forwarding remain environment-dependent and must not be described as live without runtime evidence.",
     "The 195px reflow keeps the mobile navigation as an intentionally horizontal internal scroller while the document itself has no horizontal overflow.",
@@ -172,6 +263,45 @@
       "Shared estate visual-warmup files referenced by Windows paths were not available in this connector-only checkout. Repo-local design contracts were read; visual verification remains pending."
     ]
   },
+  "observatory_health_dashboard": {
+    "version": "2026-11-02",
+    "scope": "Private review HTML dashboard for product intelligence evidence health, coverage audit, and conflict triage.",
+    "artifacts": [
+      "lib/observatory-health.mjs",
+      "scripts/query-observatory.mjs",
+      "docs/observatory/HEALTH.md"
+    ],
+    "changes": [
+      "Standalone zero-dependency HTML dashboard generation with hash-pinned CSP and escaped rendering.",
+      "Evidence metrics grid (products, sources, observations, coverage, stale evidence, ranking gate).",
+      "Client-side instant filter across product, layer, model, and evidence without remote calls.",
+      "Native meter tags for scored and tested coverage, and expandable gap analysis drawers.",
+      "Dedicated print styles and mobile responsive reflow below 650px."
+    ],
+    "checks": [
+      {
+        "name": "evidence-isolation",
+        "status": "pass",
+        "evidence": "projectCatalog strips private goals, tenant context, retrieval IDs, and unapproved receipts before rendering."
+      },
+      {
+        "name": "csp-and-markup-safety",
+        "status": "pass",
+        "evidence": "HTML uses default-src 'none', hash-pinned script sha256, escaped HTML tags, and form-action/base-uri 'none'."
+      },
+      {
+        "name": "test-suite",
+        "status": "pass",
+        "evidence": "node --test tests/observatory*.test.mjs passed with 25 tests verifying health calculation, date bounds, CLI exports, and escaping."
+      }
+    ],
+    "decision": "ship-private-review",
+    "known_risks": [
+      "Private review artifact only; not approved for public deployment or unauthenticated customer promotion.",
+      "Source freshness reflects retrieval age, not ground-truth verification.",
+      "Verified revenue remains intentionally uncalculated (unknown) until upstream financial verification is attached."
+    ]
+  },
   "offer_inspection_and_fit_check": {
     "version": "2026-11-03",
     "scope": "Offer ladder (/offers, /offers/[slug]), starting-kit fit check (/start, /offers), deterministic disk-backed PackInspector manifests, and 8 vector schematic plates.",
@@ -221,5 +351,85 @@
       }
     ],
     "decision": "ship"
+  },
+  "historical_release_decision": {
+    "source_version": "2026-07-10",
+    "decision": "ship",
+    "score": {
+      "total": 28,
+      "max": 30,
+      "notes": "First read 5, brand fit 4, craft 4, accessibility/responsive/reduced motion 5, factual/provenance integrity 5, intended-surface usefulness 5."
+    },
+    "scope": "Preserved historical assessment of the earlier surface; it does not approve the current Blueprint security revision."
+  },
+  "cinematic_home": {
+    "author": "Claude (Anthropic)",
+    "created_at": "2026-11-12",
+    "revision": 1,
+    "direction_source": "Frank, 2026-11-12: cinematic overhaul of the homepage. Design lock written by the coordinator from Refero research.",
+    "scope": "app/page.tsx and components/motion/. Protected surface homepage, kind evolve. No change to offers, checkout, catalog, data files, dependencies or workflows.",
+    "references": [
+      "Linear Changelog (11d3e58a-87d7-4a9a-bbf5-720f4fd3ffc6)",
+      "Supabase (28aeb534-7a32-43ce-a1ae-464fec697fd2)",
+      "Convex (d500b995-352a-4a4f-8016-cb00cdb6eb17)",
+      "Sui (ee433c07-9a31-4556-bbe2-f400586f92a9), structure only",
+      "Tapbots (889337e0-2d2c-4980-a9b5-2bca2cb5394d), principle only"
+    ],
+    "artifacts": [
+      "docs/design/cinematic/design-lock.md",
+      "docs/design/cinematic/self-critique.md",
+      "docs/design/cinematic/screens/",
+      "design/asset-manifest.json",
+      "design/MOTION.md",
+      "app/page.tsx",
+      "components/motion/CinematicMotion.tsx",
+      "components/motion/scenes.ts",
+      "components/motion/CharacterPlate.tsx",
+      "components/motion/cinematic.css"
+    ],
+    "checks": [
+      {
+        "name": "merge-gate-parts",
+        "status": "pass",
+        "evidence": "Local, Node 22.23.4, pnpm 11.5.0: type-check exit 0; lint exit 0 (0 warnings); test 240 pass, 0 fail, 0 skipped; links:check:static pass; verify:public pass; build exit 0; test:governance 41 pass, 0 fail."
+      },
+      {
+        "name": "rendered-inspection",
+        "status": "pass",
+        "evidence": "Playwright Chromium against the production build: full page at 390, 768, 1440; 1440 reduced motion; 1440 JavaScript disabled; seven 1440 mid-scroll frames. All twelve files opened and inspected. Stored in docs/design/cinematic/screens/."
+      },
+      {
+        "name": "static-parity",
+        "status": "pass",
+        "evidence": "Reduced-motion and no-JavaScript renders are the same 11095px document with every step, card, row and link at rest."
+      },
+      {
+        "name": "weight-and-shift",
+        "status": "pass",
+        "evidence": "Homepage script transfer on load plus full scroll, gzip level 9: 221603 bytes on main, 224068 on this branch (+2465). Cumulative layout shift over load plus full scroll measured 0.0000 on both."
+      },
+      {
+        "name": "guidelines",
+        "status": "pass",
+        "evidence": "Mechanical web-guidelines lint: 0 errors, 0 warnings on the changed UI files. Live Web Interface Guidelines reviewed by hand; findings and waivers in docs/design/cinematic/self-critique.md."
+      },
+      {
+        "name": "independent-review",
+        "status": "pending",
+        "evidence": "Exact-head review by another provider and the founder merge decision have not happened yet."
+      },
+      {
+        "name": "real-devices",
+        "status": "pending",
+        "evidence": "Chromium only. Safari, Firefox, touch devices and a screen reader pass were not run."
+      }
+    ],
+    "decision": "draft-review",
+    "known_risks": [
+      "Verified in headless Chromium only.",
+      "The inspector dims rows that are not on the reading line to 62 percent opacity on desktop; hover and keyboard focus restore them.",
+      "The opening terminal dims its unanswered text to 34 percent when the motion layer starts, a visible change shortly after first paint.",
+      "Five raster image slots are declared and empty; the SVG plates are what ships."
+    ]
   }
 }
