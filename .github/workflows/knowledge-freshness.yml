@@ -68,7 +68,7 @@ jobs:
       - name: Review the catalog's recorded terms sources
         run: node scripts/review-program-terms.mjs "$RUNNER_TEMP/terms-review" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain the reviewer queue and dated observations
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: program-terms-review
           path: ${{ runner.temp }}/terms-review/
