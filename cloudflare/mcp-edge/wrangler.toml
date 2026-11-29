@@ -1,0 +1,26 @@
+name = "agentic-income-mcp-edge"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+workers_dev = true
+
+# The Next.js app on Vercel stays the only MCP implementation. This Worker is a
+# reverse proxy in front of it; changing ORIGIN is the only way to redirect traffic.
+[vars]
+ORIGIN = "https://www.agenticincome.ai"
+
+# OPTIONAL per-IP quota. Off unless both the binding and QUOTA_PER_MINUTE exist;
+# the commented block in src/index.ts is inert without them.
+# [[kv_namespaces]]
+# binding = "MCP_QUOTA"
+# id = "<kv-namespace-id>"
+# [vars]
+# QUOTA_PER_MINUTE = "120"
+
+# Route for the edge hostname. The agenticincome.ai zone is still delegated to
+# Vercel DNS, so `custom_domain = true` only works after the zone moves to
+# Cloudflare. That is a separate, human-gated DNS decision - see README.md.
+# A regular route (pattern with /*  + zone_name) needs a proxied DNS record to
+# exist first and does not create one.
+# [[routes]]
+# pattern = "mcp-edge.agenticincome.ai"
+# custom_domain = true

@@ -1,0 +1,9 @@
+{
+  "name": "agentic-income-mcp-edge",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that fronts the public MCP endpoint with a path allowlist, a body ceiling and edge rate limiting.",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs"
+  }
+}
