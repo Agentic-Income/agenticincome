@@ -1,0 +1,77 @@
+{
+  "$comment": "Contract snapshot of the live MCP tools/list. Regenerate with scripts/capture-mcp-snapshot.mjs, never by hand. tests/mcp-contract.test.mjs fails when this drifts from app/api/mcp/[transport]/route.ts.",
+  "_source": "https://www.agenticincome.ai/api/mcp tools/list",
+  "_captured": "2026-11-29",
+  "_count": 17,
+  "tools": [
+    {
+      "name": "draft_offer_experiment",
+      "title": "Draft a costed offer experiment",
+      "description": "Create one portable OfferBrief.v1 from a redacted, user-supplied source and explicit assumptions. Returns a Markdown export, its SHA-256 and structured brief. No source fetching, shared data, provider call or external action."
+    },
+    {
+      "name": "list_income_models",
+      "description": "The three operator income models — services, products, systems — with honest economics."
+    },
+    {
+      "name": "get_income_model",
+      "description": "One income model in full, including which playbook to read first."
+    },
+    {
+      "name": "search_partner_programs",
+      "description": "Search the verified AI-tool partner program registry. Filter by category or recurring-only."
+    },
+    {
+      "name": "get_partner_program",
+      "description": "Full record for one partner program by slug, including commission note, source URL, and verification date."
+    },
+    {
+      "name": "list_products",
+      "description": "Product availability through the Polar API checkout. Read status and purchasable for current availability. catalogStatus is editorial metadata. Free resources do not require checkout."
+    },
+    {
+      "name": "fit_check",
+      "description": "Deterministic recommendation: which income model fits your hours, budget, audience, and code skills."
+    },
+    {
+      "name": "get_playbook",
+      "description": "Playbook content by slug: 'starter-kit' returns the full free starter kit; knowledge slugs (e.g. '02-income-models') return dated track summaries."
+    },
+    {
+      "name": "describe_income_graph_schema",
+      "description": "The IncomeGraph.v1 vocabulary: the 18 node types, the legal edges between them, the fields every node and edge must carry, and the settlement rails. Read this before drafting a graph."
+    },
+    {
+      "name": "get_reference_income_graph",
+      "description": "An illustrative request-to-quote IncomeGraph with an untested buyer hypothesis. Effort and the review window are example assumptions. Contains no customer or payment evidence."
+    },
+    {
+      "name": "review_income_graph",
+      "description": "Run the workbench over an IncomeGraph: structure, completeness, honest economics, four adversarial checks, and the settlement rail. A chain offer is refused unless it is a right a stranger must enforce after the seller is gone. Returns findings, an activation verdict, one settlement verdict per offer, and cost and founder-hour arithmetic. It never predicts revenue."
+    },
+    {
+      "name": "draft_income_graph",
+      "description": "Start here. Turn a plain-text business thesis into the smallest well-formed IncomeGraph, and lead with the refusal: which claims in the founder’s own sentence nothing supports, what evidence would settle each one, and what that evidence costs in founder hours. Invents no evidence, no revenue, and no buyer — every assumed value is returned in `assumptions`."
+    },
+    {
+      "name": "draft_income_system_manifest",
+      "description": "Project an IncomeGraph into a draft IncomeSystem.v1 manifest and list every required field the graph cannot know. The draft is not valid until the open-core validator in frankxai/agentic-income-skills passes it."
+    },
+    {
+      "name": "export_income_system_tasks",
+      "description": "Export the installable operating tasks for an IncomeGraph — workflow steps with their human gates, maintenance cadences, kill-criterion review dates, and experiment decisions — as JSON and as a markdown checklist."
+    },
+    {
+      "name": "search_digital_economies",
+      "description": "Query sourced platform and marketplace rows from the Economy Vault (GMV, developer payouts, take rates, source URLs, and verification verdicts). Defaults to confirmedOnly: true so only rows verified by source fetch or reviewer receipt are returned unless confirmedOnly is explicitly false."
+    },
+    {
+      "name": "list_supply_costs",
+      "description": "List sourced unit costs and transaction fee rows from the Economy Vault supply chain (inference tokens, audio, image, video, merchant-of-record fees, payment rails) with source URLs and verification verdicts. Defaults to confirmedOnly: true."
+    },
+    {
+      "name": "calculate_unit_margin",
+      "description": "Compute unit gross margin from sourced Economy Vault supply-chain and marketplace take-rate rows for a hypothesis selling price (priceUsd). Returns costs for the supplied lines only. Marketplace deductions require reviewed transaction terms. Unconfirmed terms are refused. Never forecasts volume or revenue."
+    }
+  ]
+}

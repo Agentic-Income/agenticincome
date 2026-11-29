@@ -1,0 +1,62 @@
+name: Scorecard
+
+# OpenSSF Scorecard checks this repository against the supply-chain practices
+# that are observable from outside it: branch protection, pinned dependencies,
+# token permissions, dangerous workflow patterns, signed releases.
+#
+# Results publish to the OpenSSF public dataset and land in Security > Code
+# scanning. This workflow is not a required status check: it is a measurement of
+# the repository, not a gate on a pull request.
+
+on:
+  branch_protection_rule:
+  schedule:
+    # Mondays 04:23 UTC.
+    - cron: "23 4 * * 1"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: scorecard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      # Required by publish_results: the run signs the result with the workflow identity.
+      id-token: write
+      security-events: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          # Publishes to the OpenSSF dataset for this public repository.
+          publish_results: true
+
+      - name: Upload the SARIF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: scorecard-results
+          path: results.sarif
+          retention-days: 5
+
+      - name: Upload to code scanning
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: results.sarif
