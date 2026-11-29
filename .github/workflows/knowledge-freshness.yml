@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Flag knowledge files past their review cycle
         run: |
           set -euo pipefail
@@ -59,16 +59,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Review the catalog's recorded terms sources
         run: node scripts/review-program-terms.mjs "$RUNNER_TEMP/terms-review" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain the reviewer queue and dated observations
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: program-terms-review
           path: ${{ runner.temp }}/terms-review/
