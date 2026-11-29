@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test": "node --test --test-force-exit tests/*.test.mjs cloudflare/mcp-edge/test/*.test.mjs",
+    "mcp:snapshot": "node scripts/capture-mcp-snapshot.mjs",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "audit:affiliate": "node scripts/audit-affiliate.mjs",
     "vault:check": "node scripts/vault-validate.mjs",
