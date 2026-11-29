@@ -38,7 +38,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the maintainers through this repository's private advisory channel:
 
-**https://github.com/Agentic-Income/agenticincome/security/advisories/new**
+**https://github.com/frankxai/agenticincome/security/advisories/new**
 
 Open the report as a private advisory and state that it is a conduct report, not a vulnerability. Only maintainers with repository access can read it. Do not open a public issue or name individuals publicly while a report is being handled. If the private channel is unavailable, open a minimal issue asking a maintainer for a private contact route, without including the details.
 

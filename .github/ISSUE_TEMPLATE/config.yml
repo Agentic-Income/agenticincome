@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability or leaked credential
-    url: https://github.com/Agentic-Income/agenticincome/security/advisories/new
+    url: https://github.com/frankxai/agenticincome/security/advisories/new
     about: Report privately through a GitHub Security Advisory. Never open a public issue for a suspected vulnerability or secret.
   - name: Code of conduct report
-    url: https://github.com/Agentic-Income/agenticincome/security/advisories/new
+    url: https://github.com/frankxai/agenticincome/security/advisories/new
     about: Report harassment or unacceptable behavior privately. Open the advisory and say it is a conduct report.
   - name: Support and documentation
     url: https://github.com/frankxai/agenticincome/blob/main/SUPPORT.md
