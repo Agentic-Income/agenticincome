@@ -9,7 +9,44 @@
 **[agenticincome.ai](https://agenticincome.ai)** · the hub of the trinity:
 [**EARN**](https://agenticincome.ai) → [**AUTOMATE**](https://agenticpassiveincome.com) → [**COMPOUND**](https://disruptivepassiveincome.com)
 
+[![CI](https://img.shields.io/github/actions/workflow/status/frankxai/agenticincome/ci.yml?branch=main&label=CI)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MCP: 17 tools](https://img.shields.io/badge/MCP-17_tools-2f6f6b)](https://www.agenticincome.ai/mcp)
+[![Live](https://img.shields.io/badge/live-agenticincome.ai-black)](https://agenticincome.ai)
+
 </div>
+
+---
+
+## Start here
+
+**The site.** [agenticincome.ai](https://agenticincome.ai) is the public hub. The MCP surface has its own page at [agenticincome.ai/mcp](https://www.agenticincome.ai/mcp).
+
+**The MCP server.** Seventeen tools over Streamable HTTP at `https://www.agenticincome.ai/api/mcp`. In Claude Code:
+
+```bash
+claude mcp add --transport http agentic-income \
+  https://www.agenticincome.ai/api/mcp
+```
+
+Any client that speaks Streamable HTTP can use the same endpoint; discovery lives at [`public/.well-known/mcp.json`](public/.well-known/mcp.json).
+
+**The skill.** [`agentic-income-skills`](https://github.com/frankxai/agentic-income-skills) is plain Markdown that Claude Code, Codex, Gemini CLI, Cursor, OpenCode and other capable agents can read without a marketplace plugin. The full scaffold-and-validate flow is under [Run the public system](#run-the-public-system).
+
+**The repo map.**
+
+| Path | What lives there |
+|---|---|
+| `app/` | Next.js 16 App Router pages and routes: hub, workbench, offers, pack, mcp, proof, tools, blog, atlas and `api/` |
+| `lib/income-graph/` | The IncomeGraph.v1 engine: seventeen node types, the deterministic A01–A04 review, and the generated JSON Schema |
+| `lib/offer-brief.ts` | OfferBrief.v1: a costed offer draft, its contribution arithmetic, and the verbatim Markdown export |
+| `data/`, `products/` | Income models, verified partner terms, and the gated product catalog and manifests |
+| `knowledge/` | The dated research library, 01–07, re-verified on a quarterly loop |
+| `skills/`, `commands/`, `agents/`, `packs/` | Portable agent surfaces; [`packs/PORTABLE.md`](packs/PORTABLE.md) explains the packaging |
+| `tests/` | `node --test` suites: graph review, offer brief, MCP contract, payment and availability paths |
+| `vault/`, `ops/` | Economy vault data and the activation packets |
+| `cloudflare/mcp-edge/` | Optional edge Worker in front of `/api/mcp`; scaffolded, not deployed |
+| `docs/`, `design/` | Getting started, the release ledger, page specs and design evidence |
 
 ---
 
