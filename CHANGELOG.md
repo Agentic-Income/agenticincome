@@ -9,6 +9,14 @@ The machine-readable source is [`docs/releases/release-ledger.json`](docs/releas
 - Keep changes here until they form a coherent user or operator outcome.
 - Quiet weeks do not require a tag, release, or public update.
 
+## 2026-11-29 — Pricing evidence and the quote-review pilot
+
+Published a sourced field study on how AI work is priced, with the billing unit stated explicitly, and showed the buyer and seller price window for each pilot so the distance between the quoted and the accepted number is visible. The quote-review pilot calculator and its scenario API shipped with a modeled pilot that carries an editable buyer brief. Corrected the marketplace deductions in the REST economics surface and published the sourced route beside it, and moved affiliate term review onto the existing monthly freshness schedule instead of a second cadence. MCP tool returns were kept readable on a phone without changing what the tools return.
+
+No checkout state changed: the Blueprint remains gated, and no revenue, customer or performance figure is claimed. No version was tagged for this group, so the release ledger is unchanged.
+
+Receipts: [#174](https://github.com/frankxai/agenticincome/pull/174), [#172](https://github.com/frankxai/agenticincome/pull/172), [#171](https://github.com/frankxai/agenticincome/pull/171), [#170](https://github.com/frankxai/agenticincome/pull/170), [#169](https://github.com/frankxai/agenticincome/pull/169), [#166](https://github.com/frankxai/agenticincome/pull/166), [#165](https://github.com/frankxai/agenticincome/pull/165), [#164](https://github.com/frankxai/agenticincome/pull/164)
+
 ## 2026-08-07 — Gated catalog product expansion
 
 Added Claims Guard, Agentic Business OS, and Vibe OS catalog entries while preserving manual packaging, merchant, delivery, and owner-approval gates.
