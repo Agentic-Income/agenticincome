@@ -9,6 +9,16 @@ The machine-readable source is [`docs/releases/release-ledger.json`](docs/releas
 - Keep changes here until they form a coherent user or operator outcome.
 - Quiet weeks do not require a tag, release, or public update.
 
+## v0.1.0 — 2026-11-29 — Versioned contract baseline
+
+The first tagged version of this repository. Until now it shipped continuously without a version boundary; this tag is the maintainer decision that starts one. `0.1.0` names the documented public contract — its routes and their user-visible behaviour, its executable install commands, its checkout gate semantics, and its privacy, authority, and approval boundaries — as the baseline every later change is measured against.
+
+The leading zero states what is still open rather than what is finished: no sandbox purchase and no current production verification have made checkout active, and a public `/changelog` route remains a separate reviewed task.
+
+What this boundary adds beyond the previous entry is supply-chain and continuous-integration upkeep, not product surface. The OpenSSF Scorecard action moved to 2.6.0, replacing 2.4.0, which had begun failing its run on a billing requirement and left the scorecard unmeasured; CodeQL, `upload-artifact`, and the development dependency group moved to their current majors. No route, offer, price, checkout state, promised data format, or customer promise changed, so the grouped records in `docs/releases/release-ledger.json` are unchanged. Nothing here claims a deployment, a customer, or income.
+
+Receipts: [#183](https://github.com/frankxai/agenticincome/pull/183), [#186](https://github.com/frankxai/agenticincome/pull/186), [#184](https://github.com/frankxai/agenticincome/pull/184), [#185](https://github.com/frankxai/agenticincome/pull/185), [#188](https://github.com/frankxai/agenticincome/pull/188)
+
 ## 2026-11-29 — Pricing evidence and the quote-review pilot
 
 Published a sourced field study on how AI work is priced, with the billing unit stated explicitly, and showed the buyer and seller price window for each pilot so the distance between the quoted and the accepted number is visible. The quote-review pilot calculator and its scenario API shipped with a modeled pilot that carries an editable buyer brief. Corrected the marketplace deductions in the REST economics surface and published the sourced route beside it, and moved affiliate term review onto the existing monthly freshness schedule instead of a second cadence. MCP tool returns were kept readable on a phone without changing what the tools return.

@@ -1,0 +1,83 @@
+name: Bug report
+description: Something on agenticincome.ai or in this repository is broken or wrong.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do not paste secrets, tokens, customer data, or private keys. A suspected vulnerability or leaked credential belongs in a private advisory, not here — see the contact links on the previous screen.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where is it?
+      description: Pick the closest match. Choose "MCP tool or API" for /mcp or /api routes.
+      options:
+        - Homepage
+        - Offer or pack page
+        - Reference or calculator route
+        - Documentation or knowledge content
+        - MCP tool or API
+        - Build, CI, or repository tooling
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Route, file, or tool
+      description: The URL, path, workflow, or tool name.
+      placeholder: https://agenticincome.ai/offers  ·  app/api/...  ·  .github/workflows/ci.yml
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: The behavior the page, tool, or documentation promised.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: What you saw instead. Include the exact error text if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, smallest version that still shows the problem.
+      placeholder: |
+        1. Open ...
+        2. Choose ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, OS, Node and pnpm versions, or the commit SHA if you ran it locally.
+      placeholder: Firefox 133 on Windows 11 · Node 24.4.0 · pnpm 10 · commit ea42d5e
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, console output, or the failing command and its result. Redact anything private.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no secrets, credentials, or customer data.
+          required: true
+        - label: This is a bug report, not a security vulnerability or a conduct report.
+          required: true

@@ -1,0 +1,64 @@
+name: Feature request
+description: Propose a capability, route, tool, or content improvement.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are judged on the job they serve and the evidence they can carry. Checkout activation, production promotion, offers, prices, and catalog entries are maintainer decisions and need packaging, merchant, delivery, and owner-approval evidence.
+  - type: textarea
+    id: job
+    attributes:
+      label: The job this serves
+      description: Who has the problem, what they are trying to finish, and what happens today instead.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest version that would help. Name the route, page, tool, or document.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Homepage or positioning
+        - Offers, pack, or checkout gate
+        - Reference, calculator, or quote route
+        - MCP tool or API contract
+        - Knowledge base or documentation
+        - Build, CI, or repository tooling
+        - Release or changelog process
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or sources
+      description: Links, measurements, prior art, or a screenshot. If a claim would appear on the site, state where the number comes from.
+    validations:
+      required: false
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limits and non-goals
+      description: What this deliberately will not do, and what remains unverified after it ships.
+    validations:
+      required: false
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Gate acknowledgements
+      options:
+        - label: This does not require invented revenue, customer, capacity, performance, or income claims.
+          required: true
+        - label: If this touches a protected surface, I included how its current jobs survive.
+          required: false
+        - label: If this changes an MCP tool or schema, the contract snapshot will be regenerated.
+          required: false
+        - label: I understand this is a proposal, not an approved change.
+          required: true
