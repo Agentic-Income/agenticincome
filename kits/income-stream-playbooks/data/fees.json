@@ -1,0 +1,9 @@
+{
+  "_comment": "Channel fee stacks used by `streams fees`. Re-check each sourceUrl before a pricing decision; verifiedOn is the date the sentence was last read on the official page.",
+  "channels": [
+    { "id": "whop", "name": "Whop direct", "percent": 0.027, "fixed": 0.30, "sourceUrl": "https://docs.whop.com/fees", "verifiedOn": "2026-10-25", "note": "Opt-in extras: tax remittance +2%, billing +0.5%, international cards +1.5%" },
+    { "id": "gumroad", "name": "Gumroad direct", "percent": 0.10, "fixed": 0.50, "sourceUrl": "https://gumroad.com/pricing", "verifiedOn": "2026-10-25", "note": "Discover marketplace sales cost more" },
+    { "id": "polar", "name": "Polar (merchant of record)", "percent": 0.05, "fixed": 0.50, "sourceUrl": "https://polar.sh/docs/merchant-of-record/fees", "verifiedOn": "2026-10-25" },
+    { "id": "notion", "name": "Notion Marketplace", "percent": 0.08, "fixed": 0.40, "sourceUrl": "https://www.pocketsflow.com/blog/best-platform-to-sell-notion-templates", "verifiedOn": "2026-12-04", "note": "Secondary source; confirm on Notion's creator terms" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "agentic-income-skill-pack",
+  "version": "1.0.0",
+  "description": "Six hardened agent skills for income workflows, with permissions, evals, deterministic checks and an installer for Claude Code, Codex, Hermes Agent and OpenClaw.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bin": { "skillpack": "bin/skillpack.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node bin/skillpack.mjs validate",
+    "verify": "node bin/skillpack.mjs verify",
+    "check": "node bin/skillpack.mjs validate && node bin/skillpack.mjs verify && node --test",
+    "manifest": "node bin/skillpack.mjs manifest"
+  }
+}

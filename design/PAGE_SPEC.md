@@ -227,3 +227,7 @@ The route reuses the existing research article layout and type styles. Four offe
 Surface: the tool reference on `/mcp` (`app/mcp/page.tsx`). Not a protected surface. Copy, hrefs, checkout, and prices stay as they are.
 
 A reader checking a tool on a phone has to read the Returns sentence, including the availability line that checkout is not live, without scrolling sideways. Below the `md` breakpoint (768px) each tool is one stacked row in the existing bordered panel: the tool name, Arguments, then Returns. From 768px up the three-column table stays. The stack starts at `md` rather than `sm` because at 640px the table fits the page but the Returns column shrinks to about 175px. Tool names and argument strings are identifiers. The `#tool-reference` heading clears the sticky nav.
+
+## Kits index and kit pages, 4 December 2026
+
+Routes `/kits` and `/kits/[slug]`, generated from `products/storefronts/manifest.json` delivery blocks and the real files under `kits/` (`scripts/build-kit-pages.mjs`). Audience: a buyer arriving from a Whop or Gumroad listing who wants to see what runs before paying. First read: the kit name, price, the job it does and the first command. Conversion: Whop checkout when listed, GitHub clone when the repo is public and live, otherwise inspect the files and see the honest "not on sale yet" state. Every page carries Who should skip this, a free alternative, the no-promise line and the PackInspector excerpts read at build time. No motion, no images, no new client JavaScript beyond the existing PackInspector.

@@ -1,0 +1,1 @@
+Every night at 02:00, archive the agent's config, memory and skills directories (excluding secrets files) to the backup location and keep 14 days. Deliver a one-line success or failure note.
