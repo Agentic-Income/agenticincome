@@ -13,6 +13,7 @@ import catalog from '@/products/catalog.json'
 import { checkoutUrl, getOffer } from '@/lib/offers'
 import { catalogRefusal, checkoutRelease, isCheckoutLive, type CatalogProduct } from '@/lib/polar'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
+import { whopStoreUrl } from '@/lib/storefront'
 import mcpManifest from '@/public/.well-known/mcp.json'
 import pkg from '@/package.json'
 
@@ -38,6 +39,7 @@ type Product = CatalogProduct
 
 // Only these products have a waitlist today (lib/offers.ts, components/ProductLadder.tsx); the rest are simply not on sale yet.
 const WAITLIST_PRODUCT_IDS = new Set(['agent-team-pro', 'private-intel'])
+const WHOP_STORE_HREF = whopStoreUrl({ source: 'agenticincome.ai', medium: 'site', campaign: 'agenticincome' })
 
 function priceLabel(p: Product): string {
   if (p.price_cents === 0) return 'Free'
@@ -469,6 +471,21 @@ export default function Home() {
               )
             })}
           </ol>
+        </div>
+        <div className="conversion-band storefront-band" data-cine-reveal>
+          <div>
+            <div className="kicker text-[color:var(--color-gold)]">Available now</div>
+            <h3>The paid education products are on Whop.</h3>
+            <p>
+              While checkout on this site stays closed, the paid rung is open on our Whop store:
+              the education products, sold and delivered by Whop. Opens in a new tab.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <a href={WHOP_STORE_HREF} target="_blank" rel="noopener" className="cta">
+              Open the Whop store <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
         <p className="mt-6 max-w-3xl font-mono text-[0.7rem] leading-relaxed text-[color:var(--color-muted)]" data-cine-reveal>
           NO INCOME PROMISES — we sell machinery and education, never outcomes. Some research links
