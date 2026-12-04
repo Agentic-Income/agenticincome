@@ -1,0 +1,14 @@
+{
+  "stream": "Name of the stream you are considering",
+  "killRule": "One sentence, one metric, one threshold — written before you score the last line",
+  "scores": {
+    "buyerJobClarity": 0,
+    "proofIn30Days": 0,
+    "laborFloorFits": 0,
+    "distribution": 0,
+    "feeStack": 0,
+    "regulatoryExposure": 0,
+    "agentLeverage": 0,
+    "compounding": 0
+  }
+}

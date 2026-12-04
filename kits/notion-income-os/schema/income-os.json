@@ -1,0 +1,118 @@
+{
+  "_comment": "Machine-readable version of docs/02-property-spec.md. Databases are created in this order so relations can point at databases that already exist. 'csv' names the import file; 'title' is the Notion title property.",
+  "notionVersion": "2022-06-28",
+  "databases": [
+    {
+      "key": "streams", "name": "Streams", "csv": "csv/streams.csv", "icon": "🌊",
+      "properties": {
+        "Name": { "type": "title" },
+        "Archetype": { "type": "select", "options": ["Agent-as-a-Service", "Digital product line", "Disclosed affiliate publication", "Open source → paid edition", "Agent payment rails", "Other"] },
+        "Stage": { "type": "select", "options": ["Idea", "Validating", "Building", "Live", "Paused", "Killed"] },
+        "Owner": { "type": "rich_text" },
+        "Hours per week (floor)": { "type": "number" },
+        "First dollar target date": { "type": "date" },
+        "Kill rule": { "type": "rich_text" },
+        "Kill review date": { "type": "date" },
+        "Proof grade": { "type": "select", "options": ["none yet", "self-reported", "platform data", "verified"] },
+        "Notes": { "type": "rich_text" },
+        "Days to kill review": { "type": "formula", "expression": "dateBetween(prop(\"Kill review date\"), now(), \"days\")" },
+        "Kill review due": { "type": "formula", "expression": "prop(\"Days to kill review\") <= 7 and prop(\"Stage\") != \"Killed\"" }
+      }
+    },
+    {
+      "key": "offers", "name": "Offers", "csv": "csv/offers.csv", "icon": "🏷️",
+      "properties": {
+        "Name": { "type": "title" },
+        "Stream": { "type": "relation", "to": "streams" },
+        "Rung": { "type": "select", "options": ["0 Free proof", "1 Kit", "2 Operating desk", "3 Continuous intelligence", "4 Done with you"] },
+        "Price USD": { "type": "number", "format": "dollar" },
+        "Interval": { "type": "select", "options": ["one-time", "monthly", "yearly"] },
+        "Channel": { "type": "select", "options": ["Whop", "Gumroad", "Notion Marketplace", "Polar", "Own site"] },
+        "Listing status": { "type": "select", "options": ["Draft", "Listed", "Paused", "Retired"] },
+        "Payload status": { "type": "select", "options": ["Planned", "Building", "Complete"] },
+        "Refund terms": { "type": "rich_text" },
+        "Listing URL": { "type": "url" }
+      }
+    },
+    {
+      "key": "experiments", "name": "Experiments", "csv": "csv/experiments.csv", "icon": "🧪",
+      "properties": {
+        "Name": { "type": "title" },
+        "Stream": { "type": "relation", "to": "streams" },
+        "Hypothesis": { "type": "rich_text" },
+        "One metric": { "type": "rich_text" },
+        "Threshold": { "type": "rich_text" },
+        "Start": { "type": "date" },
+        "End": { "type": "date" },
+        "Status": { "type": "select", "options": ["Proposed", "Running", "Passed", "Failed", "Abandoned"] },
+        "Result": { "type": "rich_text" },
+        "Receipt link": { "type": "url" }
+      }
+    },
+    {
+      "key": "payers", "name": "Payers", "csv": "csv/payers.csv", "icon": "🤝",
+      "properties": {
+        "Tool": { "type": "title" },
+        "Has program": { "type": "select", "options": ["Yes", "No", "Unknown"] },
+        "Stated terms (verbatim)": { "type": "rich_text" },
+        "Recurring": { "type": "rich_text" },
+        "Source URL": { "type": "url" },
+        "Verified on": { "type": "date" },
+        "Re-verify by": { "type": "formula", "expression": "dateAdd(prop(\"Verified on\"), 60, \"days\")", "csvIgnored": true },
+        "Re-verify overdue": { "type": "formula", "expression": "now() > prop(\"Re-verify by\")" },
+        "Non-affiliate alternative": { "type": "rich_text", "required": true },
+        "Disclosure placed": { "type": "checkbox" }
+      }
+    },
+    {
+      "key": "fees", "name": "Fee Calculator", "csv": "csv/fee-calculator.csv", "icon": "🧮",
+      "properties": {
+        "Channel": { "type": "title" },
+        "Percent fee": { "type": "number", "format": "percent" },
+        "Fixed fee USD": { "type": "number", "format": "dollar" },
+        "Affiliate share": { "type": "number", "format": "percent" },
+        "Source URL": { "type": "url" },
+        "Fee verified on": { "type": "date" },
+        "Example price USD": { "type": "number", "format": "dollar" },
+        "Net per sale": { "type": "formula", "expression": "round((prop(\"Example price USD\") * (1 - prop(\"Percent fee\") - prop(\"Affiliate share\")) - prop(\"Fixed fee USD\")) * 100) / 100" }
+      }
+    },
+    {
+      "key": "leads", "name": "Leads", "csv": "csv/leads.csv", "icon": "📥",
+      "properties": {
+        "Handle": { "type": "title" },
+        "Channel": { "type": "select", "options": ["Whop chat", "Gumroad", "Email", "X", "LinkedIn", "Discord", "Telegram", "Other"] },
+        "Wants": { "type": "rich_text" },
+        "Fits SKU": { "type": "rich_text" },
+        "Class": { "type": "select", "options": ["Buyer question", "Support", "Partnership", "Spam", "Unclear"] },
+        "Urgency": { "type": "select", "options": ["Low", "Normal", "High"] },
+        "Draft reply": { "type": "rich_text" },
+        "Approved by me": { "type": "checkbox" },
+        "Sent on": { "type": "date" }
+      }
+    },
+    {
+      "key": "decisions", "name": "Decisions", "csv": "csv/decisions.csv", "icon": "⚖️",
+      "properties": {
+        "Decision": { "type": "title" },
+        "Date": { "type": "date" },
+        "Stream": { "type": "relation", "to": "streams" },
+        "Why": { "type": "rich_text" },
+        "Evidence": { "type": "rich_text" },
+        "Revisit on": { "type": "date" }
+      }
+    },
+    {
+      "key": "reviews", "name": "Weekly Reviews", "csv": "csv/weekly-reviews.csv", "icon": "🗓️",
+      "properties": {
+        "Week": { "type": "title" },
+        "Hours spent": { "type": "rich_text" },
+        "Shipped": { "type": "rich_text" },
+        "Learned": { "type": "rich_text" },
+        "Metric moved": { "type": "rich_text" },
+        "Next week's one thing": { "type": "rich_text" },
+        "Streams reviewed": { "type": "relation", "to": "streams" }
+      }
+    }
+  ]
+}

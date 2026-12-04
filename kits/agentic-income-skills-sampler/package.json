@@ -1,0 +1,14 @@
+{
+  "name": "agentic-income-skills-sampler",
+  "version": "1.0.0",
+  "description": "Three free agent skills (claims-gate, listing-qa, registry-drift) with permissions, evals, deterministic checks and an installer for Claude Code, Codex, Hermes Agent and OpenClaw.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "skillpack": "bin/skillpack.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/skillpack.mjs validate && node bin/skillpack.mjs verify && node --test",
+    "manifest": "node bin/skillpack.mjs manifest"
+  }
+}

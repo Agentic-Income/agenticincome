@@ -1,0 +1,30 @@
+{
+  "product": "agentic-income-skills-sampler",
+  "algorithm": "sha256",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/ci.yml": "125e35e15c5867552e16fd8e59b1beece682f6e8f8074f780a020a8153901e4f",
+    ".gitignore": "981d10f49906eb3df9c5e922ed1aa59b5628145cbc2ef40a73df617dd21fec8b",
+    "LICENSE": "92d45c88bf2bb04f25bbeb85e6a788c00fd5225981966bce5cd70e603e873366",
+    "README.md": "94a0705dae8a81bad284f0dae4cea34d8df9908434a332a1a0ee6823faee6b4e",
+    "bin/skillpack.mjs": "ca0f2b86e1662f83ba0f9acce82b145e07b4289233ff6750ef9169559668d768",
+    "lib/claims.mjs": "c77ecc9c16cdfa35e5d91f8c4c8419dc101a256310bc3d9172fffa03398602c1",
+    "lib/install.mjs": "03b5a3239b165007708eab21b348a1c6408143a4f7b6a1ec43a19ca529e1bb80",
+    "lib/listing.mjs": "33ee4a1bf61650e969776f620a162c5d70df28822cc8d5fdf566bad17116f38c",
+    "lib/manifest.mjs": "f124351b299118b00c88e42555feab0616834a43d20000cc377908a03a930744",
+    "lib/registry.mjs": "1f2c27a7df4b5c712805eb9390ae053b6e19c7df0295823fd0a75271a2dcf70d",
+    "lib/skills.mjs": "f86b46bccd6d7eec8f50cdc1588f8ff8e1d545d418f8025a2534f408b7eac16d",
+    "package.json": "6e31122fb4e8cf663a32a6062d7748a4f4d895f0622b416037ea9968c9e39263",
+    "skills/claims-gate/SKILL.md": "f5312dc12ffae87a7215c1b062e958c2c7c824155466daf04891c36bb1db7472",
+    "skills/claims-gate/eval.md": "2cbee395cf0b36c3e30a89dc4aea4bf61688c8a5ef4007f6158070c220f61581",
+    "skills/claims-gate/permissions.json": "5cf674cc9330b8fee4465fa153810041ceb4353952d7c06015b737cda75c086b",
+    "skills/listing-qa/SKILL.md": "934cf6adf3dbbbce8af51a5a82e47623855464e3cafacf4f649c43de1ba92e01",
+    "skills/listing-qa/eval.md": "b1f798d55228ac2cbfd5fa2738eca6c396374cd08ab614f1ffd03e8c7ed27e13",
+    "skills/listing-qa/permissions.json": "82be682c0e3f3462a78270f1a32a90e5fdc9eee3663f99702956d00a47545936",
+    "skills/registry-drift/SKILL.md": "3e6e7b89f7a4ff44cc18bdee14c3d92c51366f6cc535ad631c89424fd548c18b",
+    "skills/registry-drift/eval.md": "889956c460a32eda3e523f242e4975c85c0bb2c4b317a29dfe2d644eb6d16757",
+    "skills/registry-drift/permissions.json": "9bc541be149d0c20cd3f223737f8a3f2ea4984e7907bd4e1c51d6fc38d7f9a6e",
+    "test/checks.test.mjs": "5218a15be1a544d5e4930bdc167d06071611efa30a558a49b7a043817bf9e067",
+    "test/skills.test.mjs": "2223a0363c9b0032dd8b4a2fb8a3dd3eeb6c5766406bcf8e6949e824e1de4ae2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "income-stream-playbooks",
+  "version": "1.0.0",
+  "description": "Six income streams written as operating plans, with a scorecard CLI and a sourced fee-stack calculator.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bin": { "streams": "bin/streams.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/verify.mjs && node --test"
+  }
+}

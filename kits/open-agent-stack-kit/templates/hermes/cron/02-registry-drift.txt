@@ -1,0 +1,1 @@
+On the first day of each month at 08:00, run the registry-drift skill against my payer registry with a 60-day window. Deliver the draft report to me. Do not edit the registry.
