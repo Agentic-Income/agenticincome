@@ -33,6 +33,8 @@ Any client that speaks Streamable HTTP can use the same endpoint; discovery live
 
 **The skill.** [`agentic-income-skills`](https://github.com/frankxai/agentic-income-skills) is plain Markdown that Claude Code, Codex, Gemini CLI, Cursor, OpenCode and other capable agents can read without a marketplace plugin. The full scaffold-and-validate flow is under [Run the public system](#run-the-public-system).
 
+**The paid rung.** Everything above is free and stays free. When you want the guided version, the education products are on sale now on our [Whop store](https://whop.com/agentic-income/?utm_source=github&utm_medium=readme&utm_campaign=agenticincome): Agentic Income Education Products, $97 at the time of writing. Education and machinery only, never an income promise.
+
 **The repo map.**
 
 | Path | What lives there |
@@ -139,7 +141,7 @@ The reusable, public operating contract remains [agentic-income-skills](https://
 
 1. **Open core (MIT):** the public skill, schema, scaffold, validator, and reference system.
 2. **The Brief:** weekly landscape diffs, one stream teardown, and system updates.
-3. **Self-serve products:** Starter Kit (free), Income Architecture Blueprint ($67), Agent Team Pro ($129), and Private Intel ($19/mo). Paid access remains visibly unavailable until checkout is connected.
+3. **Self-serve products:** Starter Kit (free), Income Architecture Blueprint ($67), Agent Team Pro ($129), and Private Intel ($19/mo). On-site checkout stays visibly closed until it is connected; the education products are already on sale on [Whop](https://whop.com/agentic-income/?utm_source=github&utm_medium=readme&utm_campaign=agenticincome).
 4. **Disclosed affiliate research:** recommendations that survive without the incentive. Compensated destinations are labeled before the click, with a non-affiliate alternative named when one exists.
 5. **Implementation Sprint:** scope-first agent-system delivery documented with acceptance and evidence.
 

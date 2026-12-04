@@ -599,6 +599,17 @@ body::before {
   line-height: 1;
 }
 
+.conversion-band h3 {
+  margin-top: 0.65rem;
+  color: var(--color-ink);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 760;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.storefront-band { margin-top: 2.5rem; }
+
 .conversion-band p {
   margin-top: 1rem;
   max-width: 42rem;
