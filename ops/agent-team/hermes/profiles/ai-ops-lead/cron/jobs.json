@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "ai-ops-standup",
+      "name": "daily-standup",
+      "schedule": "30 8 * * 1-5",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Read the Linear project 'Agentic Income — Agent Team & Storefront' and every open PR in Agentic-Income/agenticincome, frankxai/agenticincome, Agentic-Income/agenticpassiveincome and frankxai/disruptivepassiveincome. Write a standup: what moved since yesterday, what is blocked and on whom, and the three issues that matter most today. Move stale In Progress issues (no activity 3 days) back to Todo with a comment. Do not change priorities on issues labelled risk:*. Follow the agent-handoff skill for claiming and receipts."
+    },
+    {
+      "id": "ai-ops-weekly",
+      "name": "friday-status",
+      "schedule": "0 16 * * 5",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Post a Linear project status update on 'Agentic Income — Agent Team & Storefront': shipped this week (with PR links), what slipped and why, health (onTrack/atRisk/offTrack), and the gates waiting on Frank. Facts only, no revenue or outcome claims. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

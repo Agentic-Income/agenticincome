@@ -1,0 +1,10 @@
+name: "ai-product"
+version: "0.1.0"
+description: "Agentic Income Product Build lane. Builds and maintains the kits (skill packs, playbooks, Notion OS, Open Agent Stack) as repos with publish.sh, and keeps catalog.json and the storefront manifest in agreement."
+hermes_requires: ">=0.12.0"
+author: "Agentic Income"
+license: "MIT"
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "gh CLI token scoped to the Agentic-Income and frankxai repos"
+    required: true

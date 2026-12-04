@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "ai-product-health",
+      "name": "kit-build-health",
+      "schedule": "0 10 * * 3",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "For every kit listed in products/storefronts/manifest.json, check its repo builds and that publish.sh --dry-run succeeds. Check catalogRef prices match products/catalog.json. Open a draft PR for fixes you can make safely; open a Linear issue (lane:product) for anything else. Never run publish.sh without --dry-run. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

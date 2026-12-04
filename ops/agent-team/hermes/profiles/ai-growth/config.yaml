@@ -1,0 +1,35 @@
+# Hermes profile: ai-growth (Growth & Affiliates lane)
+# Model/provider: set at install with `ai-growth setup` or `hermes model`; not pinned here.
+# Secrets resolve from this profile's ~/.hermes/profiles/ai-growth/.env via ${VAR}.
+# tools.exclude keeps write tools off until Frank approves them (see ../../README.md#gates).
+timezone: "Europe/Amsterdam"
+agent:
+  reasoning_effort: "medium"
+cron:
+  preflight: True
+  max_parallel_jobs: 2
+mcp_servers:
+  postiz:
+    url: "https://mcp.postiz.com/mcp"
+    headers:
+      Authorization: "Bearer ${POSTIZ_API_KEY}"
+    tools:
+      exclude:
+        - "integrationSchedulePostTool"
+        - "deletePostTool"
+        - "integrationConnectTool"
+  taplio:
+    url: "${TAPLIO_MCP_URL}"
+    auth: "oauth"
+    tools:
+      exclude:
+        - "publish_draft"
+        - "schedule_draft"
+        - "commit_comment_draft"
+        - "send_connection_request"
+        - "like_post"
+  linear:
+    url: "https://mcp.linear.app/mcp"
+    auth: "oauth"
+  firecrawl:
+    url: "https://mcp.firecrawl.dev/${FIRECRAWL_API_KEY}/v2/mcp"

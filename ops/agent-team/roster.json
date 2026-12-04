@@ -1,0 +1,222 @@
+{
+  "linear": {
+    "workspace": "arcanea",
+    "team": "FrankX",
+    "project": "Agentic Income — Agent Team & Storefront",
+    "labels": {
+      "lane": [
+        "lane:ops-lead",
+        "lane:research",
+        "lane:product",
+        "lane:storefront",
+        "lane:weekly",
+        "lane:growth",
+        "lane:qa"
+      ],
+      "agent": "existing agent/* group",
+      "risk": [
+        "risk:money",
+        "risk:public",
+        "risk:irreversible"
+      ]
+    }
+  },
+  "timezone": "Europe/Amsterdam",
+  "lanes": [
+    {
+      "id": "ops-lead",
+      "name": "Ops Lead",
+      "profile": "ai-ops-lead",
+      "mission": "Runs the board. Turns Frank's goals into lane-labelled Linear issues, unblocks lanes, writes the daily standup and the Friday status update. Never ships product itself.",
+      "owns": [
+        "Linear project triage and priorities",
+        "Daily standup digest",
+        "Friday status update on the Linear project",
+        "Routing new work to a lane"
+      ],
+      "mcp": [
+        "linear",
+        "github",
+        "notion"
+      ],
+      "gates": [
+        "Anything labelled risk:money, risk:public or risk:irreversible goes to Frank, never another agent"
+      ],
+      "jobs": [
+        {
+          "id": "ai-ops-standup",
+          "schedule": "30 8 * * 1-5"
+        },
+        {
+          "id": "ai-ops-weekly",
+          "schedule": "0 16 * * 5"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Market Research",
+      "profile": "ai-research",
+      "mission": "Keeps the offer map current: competitors, price points, demand signals and sources for the weekly report. Every claim carries an https source and a date.",
+      "owns": [
+        "research/agentic-income-offer-map refreshes",
+        "Competitor and price scans (Whop, Gumroad, Polar marketplaces)",
+        "Weekly signals file with sourced, dated items"
+      ],
+      "mcp": [
+        "firecrawl",
+        "linear",
+        "notion"
+      ],
+      "gates": [
+        "No trading signals or return figures (AFM/MiCA)",
+        "No income claims"
+      ],
+      "jobs": [
+        {
+          "id": "ai-research-scan",
+          "schedule": "0 7 * * 1"
+        },
+        {
+          "id": "ai-research-signals",
+          "schedule": "0 7 * * 3"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product Build",
+      "profile": "ai-product",
+      "mission": "Builds and maintains the kits (skill packs, playbooks, Notion OS, Open Agent Stack) as repos with publish.sh, and keeps catalog.json and the storefront manifest in agreement.",
+      "owns": [
+        "Kit repos and their publish.sh",
+        "products/catalog.json and products/storefronts/manifest.json parity",
+        "Release notes per kit"
+      ],
+      "mcp": [
+        "github",
+        "linear",
+        "notion"
+      ],
+      "gates": [
+        "publish.sh runs only in --dry-run without Frank's OK",
+        "No price changes without an approved Linear issue"
+      ],
+      "jobs": [
+        {
+          "id": "ai-product-health",
+          "schedule": "0 10 * * 3"
+        }
+      ]
+    },
+    {
+      "id": "storefront",
+      "name": "Listing & Storefront",
+      "profile": "ai-storefront",
+      "mission": "Owns listings on Whop first, then Gumroad and Polar: copy, assets, UTM links, and drift between the manifest and what is live.",
+      "owns": [
+        "Listing copy and assets per SKU",
+        "UTM-tagged links per storefront conventions",
+        "Daily drift check: manifest vs live listings"
+      ],
+      "mcp": [
+        "polar_sandbox",
+        "composio",
+        "linear",
+        "github"
+      ],
+      "gates": [
+        "Creating or editing a live listing, a live price, a payout or a checkout needs Frank's OK on the Linear issue",
+        "Works in the Polar sandbox until Frank promotes it"
+      ],
+      "jobs": [
+        {
+          "id": "ai-storefront-drift",
+          "schedule": "0 9 * * *"
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "name": "Weekly Report",
+      "profile": "ai-weekly",
+      "mission": "Produces the Agentic Income Weekly from the research lane's sourced signals, as a draft for Frank to approve.",
+      "owns": [
+        "pnpm weekly:report runs",
+        "Draft issue PR in the repo",
+        "Notion and Whop-ready versions of the issue"
+      ],
+      "mcp": [
+        "github",
+        "linear",
+        "notion"
+      ],
+      "gates": [
+        "Never publishes or sends; the issue stays draft until Frank approves",
+        "Items without an https source and date stay out"
+      ],
+      "jobs": [
+        {
+          "id": "ai-weekly-draft",
+          "schedule": "0 8 * * 4"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth & Affiliates",
+      "profile": "ai-growth",
+      "mission": "Drafts social posts and affiliate outreach that point to the store, and reads post and affiliate analytics. Drafts only.",
+      "owns": [
+        "Taplio drafts; Postiz copy staged in Linear until Frank enables Postiz drafting",
+        "Whop affiliate program copy (40% kits, 20% memberships)",
+        "Weekly channel analytics digest"
+      ],
+      "mcp": [
+        "postiz",
+        "taplio",
+        "linear",
+        "firecrawl"
+      ],
+      "gates": [
+        "Scheduling or publishing a post, a comment or a connection request needs Frank's OK",
+        "Affiliate links always disclosed before the click"
+      ],
+      "jobs": [
+        {
+          "id": "ai-growth-drafts",
+          "schedule": "0 11 * * 2,5"
+        },
+        {
+          "id": "ai-growth-analytics",
+          "schedule": "0 12 * * 1"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA & Compliance",
+      "profile": "ai-qa",
+      "mission": "Second pair of eyes on every outward-facing change: claims, disclosures, pricing parity, and the repo's quality gates.",
+      "owns": [
+        "Claims and disclosure review on PRs and drafts",
+        "estate-guard scan on PRs touching workflows, hooks, settings, MCP configs or API routes",
+        "Merge-gate run: lint, test, type-check, links, verify:public, build"
+      ],
+      "mcp": [
+        "github",
+        "linear"
+      ],
+      "gates": [
+        "Cannot approve or merge; reports only",
+        "Blocks with a Linear issue when a claim, return figure or missing disclosure is found"
+      ],
+      "jobs": [
+        {
+          "id": "ai-qa-sweep",
+          "schedule": "0 18 * * 1-5"
+        }
+      ]
+    }
+  ]
+}

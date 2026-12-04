@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "ai-qa-sweep",
+      "name": "daily-claims-sweep",
+      "schedule": "0 18 * * 1-5",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "For every open PR and every Linear issue labelled risk:public updated today, check copy against AGENTS.md public-language rules and CLAUDE.md affiliate rules: no income or return claims, disclosure before every affiliate link, a non-affiliate alternative named, no internal swarm/queue/operator language. Run node .claude/ci/estate-guard-scan.mjs --root . when the PR touches workflows, hooks, settings, MCP configs, skills or API routes. Comment findings on the Linear issue; open a blocking issue (lane:qa) for any high finding. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

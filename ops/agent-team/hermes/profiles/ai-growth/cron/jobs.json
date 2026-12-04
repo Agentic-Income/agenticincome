@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "ai-growth-drafts",
+      "name": "tue-fri-post-drafts",
+      "schedule": "0 11 * * 2,5",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Draft 3 LinkedIn posts in Taplio (create_draft only) and write 3 X/Threads posts as text in the Linear issue (Postiz create is off because one Postiz tool covers draft, schedule and post-now) from the latest Weekly issue and shipped kits. Use UTM links per the storefront conventions. No income claims, no autopilot promises. Open one Linear issue (lane:growth, risk:public) listing the drafts for Frank to approve. Follow the agent-handoff skill for claiming and receipts."
+    },
+    {
+      "id": "ai-growth-analytics",
+      "name": "monday-analytics",
+      "schedule": "0 12 * * 1",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Pull last week's post analytics from Postiz and Taplio. Write a short digest as a comment on the Linear project's current status update: top posts, clicks to the store, what to repeat. Report numbers as measured, never projected. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+name: "ai-ops-lead"
+version: "0.1.0"
+description: "Agentic Income Ops Lead lane. Runs the board. Turns Frank's goals into lane-labelled Linear issues, unblocks lanes, writes the daily standup and the Friday status update. Never ships product itself."
+hermes_requires: ">=0.12.0"
+author: "Agentic Income"
+license: "MIT"
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "gh CLI token scoped to the Agentic-Income and frankxai repos"
+    required: true

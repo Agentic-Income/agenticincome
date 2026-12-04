@@ -1,0 +1,13 @@
+name: "ai-storefront"
+version: "0.1.0"
+description: "Agentic Income Listing & Storefront lane. Owns listings on Whop first, then Gumroad and Polar: copy, assets, UTM links, and drift between the manifest and what is live."
+hermes_requires: ">=0.12.0"
+author: "Agentic Income"
+license: "MIT"
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "gh CLI token scoped to the Agentic-Income and frankxai repos"
+    required: true
+  - name: COMPOSIO_MCP_URL
+    description: "COMPOSIO_MCP_URL for the Listing & Storefront lane"
+    required: true
