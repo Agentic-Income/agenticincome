@@ -6,7 +6,7 @@ The Agentic Income product line as one manifest, mapped to every channel it sell
 
 | Path | What it is |
 |---|---|
-| `manifest.json` | 16 SKUs on a 5-rung ladder: price proposal and basis, readiness, buyer job, value stack, honest limits, channel status, Whop affiliate rate, pricing research anchors, channel fees |
+| `manifest.json` | 18 SKUs on a 5-rung ladder: price proposal and basis, readiness, buyer job, value stack, honest limits, channel status, Whop affiliate rate, pricing research anchors, channel fees |
 | `listings/_conventions.md` | Claims and copy rules plus the Whop field map |
 | `listings/*.md` | Draft listing copy per SKU for Whop, Gumroad and Notion Marketplace |
 | `../../scripts/storefronts-validate.mjs` | `pnpm storefronts:check` — manifest ↔ catalog prices, payload paths, readiness gates, ladder coverage, banned claims, SHA-256 payload manifests |
@@ -16,17 +16,21 @@ The Agentic Income product line as one manifest, mapped to every channel it sell
 
 | Rung | Job | SKUs (proposed price) |
 |---|---|---|
-| 0 Free proof | See the method work before paying | Starter Kit, Agentic Income Weekly |
-| 1 Kits | Install one working system this week | Hardened Skill Pack ($29), Income Stream Playbooks ($39), Notion Income OS ($49), Open Agent Stack Kit ($97), Claims Guard ($39), Vibe OS ($24) |
+| 0 Free proof | See the method work before paying | Starter Kit, Agentic Income Weekly, Skill Pack sampler ($0+) |
+| 1 Kits | Install one working system this week | Hardened Skill Pack ($29), Income Stream Playbooks ($39), Notion Income OS ($49), Open Agent Stack Kit ($79), Claims Guard ($39), Vibe OS ($24), All Kits Bundle ($147) |
 | 2 Operating desk | Run the whole machine | Blueprint ($67), ABOS Bundle ($99), Agent Team Pro ($129, not built), Agent Deploy Kit ($497, not built) |
 | 3 Continuous intelligence | Stay current without the research | Private Intel ($19/mo), Agentic Income Lab ($49/mo or $390/yr) |
 | 4 Done with you | Have it built in your repo | Implementation Sprint ($2.5k–5k), Private build or license ($10k+) |
 
-Prices come from the market-research pass of 2026-12-04 (`pricingResearch` in the manifest). They are proposals until a human sets them live.
+Prices come from the market-research pass and the BrowserOS neo competitor scan of 2026-12-04 (`pricingResearch` in the manifest). They are proposals until a human sets them live.
 
 ## Positioning in one line
 
 The "make money with AI" claim is exhausted (stage 5); hardened open-source agent stacks are not (stage 3). Identify with the sceptical builder, sell the mechanism only where it is new, and make proof structural — every number sourced, dated and labelled, or not shown.
+
+## Channel roles
+
+Whop is the checkout and the community, not the discovery engine: Claude Code kits on Whop show 1–6 members each. GitHub READMEs and Gumroad send traffic to the Whop store. Gumroad is where reviews get built, led by the $0+ sampler and the Starter Kit.
 
 ## Whop launch runbook (human steps)
 

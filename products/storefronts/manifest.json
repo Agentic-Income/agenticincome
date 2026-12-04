@@ -46,7 +46,8 @@
       "job": "See the method work before paying anything",
       "skus": [
         "starter-kit",
-        "agentic-income-weekly"
+        "agentic-income-weekly",
+        "skill-pack-sampler"
       ]
     },
     {
@@ -59,7 +60,8 @@
         "income-stream-playbooks",
         "claims-guard-pack",
         "vibe-os-pack",
-        "open-agent-stack"
+        "open-agent-stack",
+        "all-kits-bundle"
       ]
     },
     {
@@ -141,9 +143,9 @@
       "source": "products/open-agent-stack/",
       "readiness": "payload complete",
       "priceProposal": {
-        "usd": 97,
+        "usd": 79,
         "interval": null,
-        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing"
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; $97 sat above every proven single-product price on Gumroad"
       },
       "buyerJob": "Stand up a self-hosted, model-agnostic agent that runs income workflows on your own machine or a $5 VPS, without leaking keys or letting it act unsupervised.",
       "valueStack": [
@@ -174,7 +176,7 @@
           "status": "not planned"
         }
       },
-      "whopAffiliateRate": "30%"
+      "whopAffiliateRate": "40%"
     },
     {
       "id": "hardened-skill-pack",
@@ -216,6 +218,46 @@
         }
       },
       "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "skill-pack-sampler",
+      "name": "Hardened Skill Pack — free sampler (3 skills)",
+      "kind": "free-download",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/skills/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 0,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; $0+ pay-what-you-want on Gumroad is where top-reviewed Claude products build reviews"
+      },
+      "buyerJob": "Try three permission-scoped agent skills before buying the full pack.",
+      "includes": [],
+      "valueStack": [
+        "claims-gate, registry-drift and listing-qa skills",
+        "permissions.json and eval.md for each",
+        "upgrade path to the full six-skill pack"
+      ],
+      "honestLimits": [
+        "Three of six skills; the full pack stays $29"
+      ],
+      "channels": {
+        "gumroad": {
+          "productType": "pay what you want ($0+)",
+          "status": "draft — not listed",
+          "listing": "listings/skill-pack-sampler.md",
+          "why": "Review engine: Gumroad's top-reviewed Claude products are $0+."
+        },
+        "whop": {
+          "productType": "free digital download",
+          "status": "draft — not listed",
+          "listing": "listings/skill-pack-sampler.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
     },
     {
       "id": "notion-income-os",
@@ -303,6 +345,52 @@
         }
       },
       "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "all-kits-bundle",
+      "name": "All Kits Bundle — Skill Pack, Notion OS, Stack Kit, Playbooks",
+      "kind": "bundle",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 147,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; matches the top proven bundle price"
+      },
+      "includes": [
+        "hardened-skill-pack",
+        "notion-income-os",
+        "open-agent-stack",
+        "income-stream-playbooks"
+      ],
+      "buyerJob": "Get every rung-1 kit for this stack in one purchase.",
+      "valueStack": [
+        "Open Agent Stack Kit (incl. the Hardened Skill Pack)",
+        "Notion Income OS",
+        "Income Stream Playbooks",
+        "one zip per kit, each with its SHA-256 manifest"
+      ],
+      "honestLimits": [
+        "Same files as the separate kits; the saving is the only difference",
+        "Lab members already get all of these"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download (files)",
+          "status": "draft — not listed",
+          "listing": "listings/all-kits-bundle.md"
+        },
+        "gumroad": {
+          "productType": "digital product (bundle)",
+          "status": "draft — not listed",
+          "listing": "listings/all-kits-bundle.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
     },
     {
       "id": "agentic-income-weekly",
@@ -744,12 +832,19 @@
       "Notion templates $9-29 typical (https://www.pocketsflow.com/blog/best-platform-to-sell-notion-templates)"
     ],
     "sophistication": "AI-income claim at Schwartz stage 5 (identification and receipts win); hardened open-source agent stacks at stage 3 (a named mechanism still sells).",
-    "positioning": "Identify with the sceptical builder; make proof structural: every number is sourced, dated and labelled verified, platform data or self-reported, or it is not shown."
+    "positioning": "Identify with the sceptical builder; make proof structural: every number is sourced, dated and labelled verified, platform data or self-reported, or it is not shown.",
+    "competitorScan": "/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md"
   },
   "affiliatePolicy": {
     "_comment": "Whop affiliate rates we set as the seller (outbound recruiting), from the research pass. Human sets them in the Whop dashboard.",
     "kits29to79": "40%",
     "memberships": "20%",
     "services": "none"
+  },
+  "channelStrategy": {
+    "_comment": "From the BrowserOS neo competitor scan, 2026-12-04.",
+    "whop": "checkout and community, not discovery: Claude Code kits on Whop show 1–6 members each. Point GitHub READMEs and Gumroad traffic at the Whop store.",
+    "gumroad": "review engine: lead with the $0+ sampler and Starter Kit; paid products with traction sell at $12–79.",
+    "notion": "Notion Income OS only."
   }
 }
