@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "ai-weekly-draft",
+      "name": "thursday-weekly-draft",
+      "schedule": "0 8 * * 4",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Take this week's 'Weekly signals' Linear document. Run pnpm weekly:report in the repo to build the draft issue, open it as a draft PR, and add a Notion draft page with the same content. Open a Linear issue for Frank (lane:weekly, risk:public) with the PR link and the three lines he must approve. Do not publish, email or post. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

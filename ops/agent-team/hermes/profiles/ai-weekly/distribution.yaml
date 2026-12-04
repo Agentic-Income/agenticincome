@@ -1,0 +1,10 @@
+name: "ai-weekly"
+version: "0.1.0"
+description: "Agentic Income Weekly Report lane. Produces the Agentic Income Weekly from the research lane's sourced signals, as a draft for Frank to approve."
+hermes_requires: ">=0.12.0"
+author: "Agentic Income"
+license: "MIT"
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "gh CLI token scoped to the Agentic-Income and frankxai repos"
+    required: true

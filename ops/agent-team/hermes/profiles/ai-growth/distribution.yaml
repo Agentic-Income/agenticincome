@@ -1,0 +1,19 @@
+name: "ai-growth"
+version: "0.1.0"
+description: "Agentic Income Growth & Affiliates lane. Drafts social posts and affiliate outreach that point to the store, and reads post and affiliate analytics. Drafts only."
+hermes_requires: ">=0.12.0"
+author: "Agentic Income"
+license: "MIT"
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "gh CLI token scoped to the Agentic-Income and frankxai repos"
+    required: false
+  - name: FIRECRAWL_API_KEY
+    description: "FIRECRAWL_API_KEY for the Growth & Affiliates lane"
+    required: true
+  - name: POSTIZ_API_KEY
+    description: "POSTIZ_API_KEY for the Growth & Affiliates lane"
+    required: true
+  - name: TAPLIO_MCP_URL
+    description: "TAPLIO_MCP_URL for the Growth & Affiliates lane"
+    required: true

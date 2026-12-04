@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "ai-storefront-drift",
+      "name": "daily-listing-drift",
+      "schedule": "0 9 * * *",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Read products/storefronts/manifest.json. Fetch the public pages of whop.com/agentic-income/, the Gumroad store (via Composio, read-only) and the Polar storefront. Report every SKU whose title, price or link differs from the manifest, and every live listing missing from the manifest. Open or update one Linear issue per drift (lane:storefront, risk:public). Do not edit any listing. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Hermes profile: ai-qa (QA & Compliance lane)
+# Model/provider: set at install with `ai-qa setup` or `hermes model`; not pinned here.
+# Secrets resolve from this profile's ~/.hermes/profiles/ai-qa/.env via ${VAR}.
+# tools.exclude keeps write tools off until Frank approves them (see ../../README.md#gates).
+timezone: "Europe/Amsterdam"
+agent:
+  reasoning_effort: "medium"
+cron:
+  preflight: True
+  max_parallel_jobs: 2
+mcp_servers:
+  linear:
+    url: "https://mcp.linear.app/mcp"
+    auth: "oauth"

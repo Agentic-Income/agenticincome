@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "ai-research-scan",
+      "name": "monday-market-scan",
+      "schedule": "0 7 * * 1",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Scan Whop, Gumroad and Polar for AI-agent kits, skill packs, Notion OS templates and agent memberships launched or repriced in the last 7 days. For each finding record name, URL, price, positioning and date seen. Compare against products/storefronts/manifest.json. Open one Linear issue per actionable gap (label lane:research) and save the full scan as a Linear document on the project. Follow the agent-handoff skill for claiming and receipts."
+    },
+    {
+      "id": "ai-research-signals",
+      "name": "weekly-signals",
+      "schedule": "0 7 * * 3",
+      "timezone": "Europe/Amsterdam",
+      "skills": [
+        "agent-handoff"
+      ],
+      "deliver": "local",
+      "prompt": "Collect 5 to 8 agentic-AI signals from the past week for the Agentic Income Weekly. Each item needs an https source URL, the publication date and one sentence on why it matters to a builder. Drop anything without both. Write them as a Linear document titled 'Weekly signals <ISO week>' and open an issue for the Weekly lane linking it. Follow the agent-handoff skill for claiming and receipts."
+    }
+  ]
+}
