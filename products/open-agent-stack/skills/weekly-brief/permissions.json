@@ -1,0 +1,22 @@
+{
+  "skill": "weekly-brief",
+  "version": "0.1.0",
+  "reads": [
+    "official changelogs, docs and fee pages on the watch list",
+    "last week's issue"
+  ],
+  "writes": [
+    "products/agentic-income-weekly/signals/*.json"
+  ],
+  "network": [
+    "watch-list domains"
+  ],
+  "secrets": [],
+  "outbound_actions": [],
+  "human_gate": "Every output is a draft; a person performs any send, publish, edit or payment.",
+  "never": [
+    "publish",
+    "include earnings claims",
+    "use social posts as sources"
+  ]
+}

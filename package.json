@@ -20,7 +20,9 @@
     "verify:public": "node scripts/verify-public-surface.mjs",
     "schema:income-graph": "node scripts/gen-income-graph-schema.mjs",
     "merge:gate": "pnpm lint && pnpm test && pnpm type-check && pnpm links:check:static && pnpm verify:public && pnpm build",
-    "predeploy": "npm run merge:gate && npm run sync:catalog"
+    "predeploy": "npm run merge:gate && npm run sync:catalog",
+    "storefronts:check": "node scripts/storefronts-validate.mjs",
+    "weekly:report": "node scripts/weekly-report.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

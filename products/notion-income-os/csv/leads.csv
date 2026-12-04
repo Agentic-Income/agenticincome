@@ -1,0 +1,2 @@
+Handle,Channel,Wants,Fits SKU,Class,Urgency,Draft reply,Approved by me,Sent on
+EXAMPLE — @builder,Whop chat,Asks if the kit works with Hermes on Windows,open-agent-stack,Buyer question,Normal,"Yes — native Windows is supported upstream; the runbook covers the PowerShell install.",,

@@ -1,0 +1,850 @@
+{
+  "_comment": "Storefront manifest for the Agentic Income product line: one record per sellable SKU, mapped to the channels it is (or will be) listed on. Whop first (https://whop.com/agentic-income/), Gumroad and Notion next, Polar remains the canonical checkout for agenticincome.ai. This file does NOT replace products/catalog.json: catalog.json is the Polar sale gate read by lib/polar.ts and stays untouched. Where a SKU already exists there, catalogRef points at it and the catalog's status wins for Polar. Validated by scripts/storefronts-validate.mjs (pnpm storefronts:check).",
+  "_gate": "Nothing in this file lists, publishes or activates a product. channel.status values are: 'draft — not listed' (copy ready, human must create the listing), 'later' (channel planned, no copy yet), 'not planned'. Only Frank creates Whop/Gumroad/Notion listings, sets prices live and turns on payouts. Prices are proposals until priceProposal.basis is changed from 'proposal' after the market-research pass.",
+  "_claims": "Every listing follows CLAUDE.md: capability over income, no earnings promises, disclosure before the click, a non-affiliate alternative named first-class, and human approval on every customer-facing send.",
+  "updatedAt": "2026-12-04",
+  "currency": "USD",
+  "store": {
+    "whop": "https://whop.com/agentic-income/",
+    "whopStateAt20261204": "store live, 0 products, 1 member (owner)",
+    "gumroad": null,
+    "notionMarketplace": null,
+    "polar": "agenticincome.ai checkout (see products/catalog.json)"
+  },
+  "channelFees": {
+    "_comment": "Read from vault/supply-chain.json rows (retrieved 2026-10-25). Re-check the live fee page before the first listing on each channel.",
+    "whop": {
+      "supplyRow": "whop-processing",
+      "text": "2.7% + $0.30 processing; opt-in tax remittance +2%, billing +0.5%, international cards +1.5%",
+      "sourceUrl": "https://docs.whop.com/fees"
+    },
+    "gumroad": {
+      "supplyRow": "gumroad-direct-fee",
+      "text": "10% + $0.50 on direct sales (marketplace/Discover sales cost more)",
+      "sourceUrl": "https://gumroad.com/pricing"
+    },
+    "polar": {
+      "supplyRow": "polar-starter-fee",
+      "text": "5% + $0.50, merchant of record",
+      "sourceUrl": "https://polar.sh/docs/merchant-of-record/fees"
+    },
+    "notionMarketplace": {
+      "supplyRow": null,
+      "text": "8% + $0.40 per sale",
+      "sourceUrl": "https://www.pocketsflow.com/blog/best-platform-to-sell-notion-templates",
+      "note": "secondary source via research thread; confirm on Notion's creator terms before listing"
+    },
+    "whopAffiliate": {
+      "text": "Whop lists products in its affiliate network at 30% by default; seller can set the rate per product",
+      "sourceUrl": "https://whop.com/network/pricing/"
+    }
+  },
+  "ladder": [
+    {
+      "rung": 0,
+      "name": "Free proof",
+      "job": "See the method work before paying anything",
+      "skus": [
+        "starter-kit",
+        "agentic-income-weekly",
+        "skill-pack-sampler"
+      ]
+    },
+    {
+      "rung": 1,
+      "name": "Kits",
+      "job": "Install one working system this week",
+      "skus": [
+        "hardened-skill-pack",
+        "notion-income-os",
+        "income-stream-playbooks",
+        "claims-guard-pack",
+        "vibe-os-pack",
+        "open-agent-stack",
+        "all-kits-bundle"
+      ]
+    },
+    {
+      "rung": 2,
+      "name": "Operating desk",
+      "job": "Run the whole income machine with one workspace",
+      "skus": [
+        "blueprint",
+        "abos-pack-bundle",
+        "agent-team-pro",
+        "agent-deploy-kit"
+      ]
+    },
+    {
+      "rung": 3,
+      "name": "Continuous intelligence",
+      "job": "Stay current without doing the research yourself",
+      "skus": [
+        "private-intel",
+        "agentic-income-lab"
+      ]
+    },
+    {
+      "rung": 4,
+      "name": "Done with you",
+      "job": "Have it built in your own repo",
+      "skus": [
+        "implementation-sprint",
+        "private-build-license"
+      ]
+    }
+  ],
+  "skus": [
+    {
+      "id": "starter-kit",
+      "name": "Income Flywheel Starter Kit",
+      "kind": "free-download",
+      "catalogRef": "starter-kit",
+      "source": "products/starter-kit/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 0,
+        "interval": null,
+        "basis": "decided — free forever"
+      },
+      "buyerJob": "Pick one category, structure one honest comparison, route one recurring payer, capture one owned-audience relationship.",
+      "valueStack": [
+        "30-minute executable checklist",
+        "category picker",
+        "one comparison skeleton",
+        "payer-routing worksheet"
+      ],
+      "honestLimits": [
+        "A first loop, not a business plan"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "free digital download",
+          "status": "draft — not listed",
+          "listing": "listings/starter-kit.md",
+          "why": "Free products surface in Whop discovery and grow the member list the paid rungs sell to."
+        },
+        "gumroad": {
+          "productType": "free (pay-what-you-want $0+)",
+          "status": "draft — not listed",
+          "listing": "listings/starter-kit.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
+    },
+    {
+      "id": "open-agent-stack",
+      "name": "Open Agent Stack Kit — Hermes Agent, OpenClaw, BrowserOS neo",
+      "kind": "digital-download",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 79,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; $97 sat above every proven single-product price on Gumroad"
+      },
+      "buyerJob": "Stand up a self-hosted, model-agnostic agent that runs income workflows on your own machine or a $5 VPS, without leaking keys or letting it act unsupervised.",
+      "valueStack": [
+        "Stack decision matrix: Hermes Agent vs OpenClaw vs BrowserOS neo vs a coding harness, by job",
+        "Three install-and-harden runbooks with inspect-before-run install steps",
+        "Security baseline: secrets, sandboxed terminal backends, approval gates, egress, update policy",
+        "Six income-workflow skills in the agentskills.io SKILL.md format (registry drift, comparison draft, weekly brief, listing QA, lead triage, claims gate)",
+        "Four scheduled-job recipes (weekly brief, monthly term re-verification, listing audit, backup)",
+        "Model and cost routing worksheet tied to sourced token prices",
+        "Kill and rollback checklist"
+      ],
+      "honestLimits": [
+        "These are open-source projects maintained by others (MIT / AGPL-3.0); we do not control their releases. Runbooks are dated and say what to re-check.",
+        "No workflow sends to customers, spends money or publishes without a human approval step."
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download (files)",
+          "status": "draft — not listed",
+          "listing": "listings/open-agent-stack.md"
+        },
+        "gumroad": {
+          "productType": "digital product (zip)",
+          "status": "draft — not listed",
+          "listing": "listings/open-agent-stack.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "hardened-skill-pack",
+      "name": "Hardened Skill Pack — six income-workflow agent skills",
+      "kind": "digital-download",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/skills/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 29,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing"
+      },
+      "buyerJob": "Drop vetted, permission-scoped skills into Hermes Agent, OpenClaw, Claude Code or Codex without importing a supply-chain risk.",
+      "valueStack": [
+        "Six SKILL.md skills: registry drift, comparison draft, weekly brief, listing QA, lead triage, claims gate",
+        "permissions.json per skill: reads, writes, hosts, secrets (none), outbound actions (none)",
+        "eval.md per skill including a prompt-injection case",
+        "SHA-256 MANIFEST.json",
+        "Scanned with the estate-guard scanner before every release"
+      ],
+      "honestLimits": [
+        "Skills direct an agent; they are not software and do not run on their own",
+        "Every skill ends at a draft; none sends, publishes or pays"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/hardened-skill-pack.md"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "draft — not listed",
+          "listing": "listings/hardened-skill-pack.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "skill-pack-sampler",
+      "name": "Hardened Skill Pack — free sampler (3 skills)",
+      "kind": "free-download",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/skills/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 0,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; $0+ pay-what-you-want on Gumroad is where top-reviewed Claude products build reviews"
+      },
+      "buyerJob": "Try three permission-scoped agent skills before buying the full pack.",
+      "includes": [],
+      "valueStack": [
+        "claims-gate, registry-drift and listing-qa skills",
+        "permissions.json and eval.md for each",
+        "upgrade path to the full six-skill pack"
+      ],
+      "honestLimits": [
+        "Three of six skills; the full pack stays $29"
+      ],
+      "channels": {
+        "gumroad": {
+          "productType": "pay what you want ($0+)",
+          "status": "draft — not listed",
+          "listing": "listings/skill-pack-sampler.md",
+          "why": "Review engine: Gumroad's top-reviewed Claude products are $0+."
+        },
+        "whop": {
+          "productType": "free digital download",
+          "status": "draft — not listed",
+          "listing": "listings/skill-pack-sampler.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
+    },
+    {
+      "id": "notion-income-os",
+      "name": "Notion Income OS",
+      "kind": "notion-template",
+      "catalogRef": null,
+      "source": "products/notion-income-os/",
+      "readiness": "payload complete — Notion duplicate link to be built from the CSVs by a human",
+      "priceProposal": {
+        "usd": 49,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing"
+      },
+      "buyerJob": "Run every income stream, experiment, offer and payer term from one workspace with a kill rule on each line.",
+      "valueStack": [
+        "8 linked databases (incl. the fee calculator) shipped as importable CSVs with seeded example rows",
+        "Real-fee calculator database: net per sale on Whop, Gumroad, Polar and Notion Marketplace from sourced fee rows",
+        "Filled example workspace: one stream taken from idea to kill-or-keep decision, labelled illustrative",
+        "Formula and relation spec for every property",
+        "Weekly review and monthly kill review page templates",
+        "Dashboard layout spec with six views",
+        "45-minute build guide (import → relate → views)"
+      ],
+      "honestLimits": [
+        "Example rows are illustrative structure, not results",
+        "Requires a Notion account; works on the free plan"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download (template link + CSVs)",
+          "status": "draft — not listed",
+          "listing": "listings/notion-income-os.md"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "draft — not listed",
+          "listing": "listings/notion-income-os.md"
+        },
+        "notion": {
+          "productType": "Notion Marketplace template",
+          "status": "draft — not listed",
+          "listing": "listings/notion-income-os.md",
+          "why": "Notion's own marketplace is where template buyers already shop (vault exp-004)."
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "income-stream-playbooks",
+      "name": "Income Stream Playbooks",
+      "kind": "digital-download",
+      "catalogRef": null,
+      "source": "products/income-stream-playbooks/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 39,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing"
+      },
+      "buyerJob": "Choose which agentic or passive stream to build next using real labor floors, fee stacks and kill rules instead of screenshots.",
+      "valueStack": [
+        "Six playbooks: Agent-as-a-Service, digital product line, disclosed affiliate publication, open-source to paid edition, agent payment rails and smart contracts, trading automation risk map",
+        "Each with: buyer job, unit economics template with sourced fees, 30-day build plan, labor floor, failure modes, kill rule",
+        "Every stream graded by proof quality: verified, platform data, or self-reported",
+        "Stream selection scorecard",
+        "Source ledger: every number links to its official page and retrieval date"
+      ],
+      "honestLimits": [
+        "No income figures, screenshots or testimonials",
+        "The crypto and trading chapters are education and risk mapping, not financial advice or signals"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/income-stream-playbooks.md"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "draft — not listed",
+          "listing": "listings/income-stream-playbooks.md"
+        },
+        "notion": {
+          "status": "later"
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "all-kits-bundle",
+      "name": "All Kits Bundle — Skill Pack, Notion OS, Stack Kit, Playbooks",
+      "kind": "bundle",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 147,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the BrowserOS neo competitor scan (/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md); human confirms before listing; matches the top proven bundle price"
+      },
+      "includes": [
+        "hardened-skill-pack",
+        "notion-income-os",
+        "open-agent-stack",
+        "income-stream-playbooks"
+      ],
+      "buyerJob": "Get every rung-1 kit for this stack in one purchase.",
+      "valueStack": [
+        "Open Agent Stack Kit (incl. the Hardened Skill Pack)",
+        "Notion Income OS",
+        "Income Stream Playbooks",
+        "one zip per kit, each with its SHA-256 manifest"
+      ],
+      "honestLimits": [
+        "Same files as the separate kits; the saving is the only difference",
+        "Lab members already get all of these"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download (files)",
+          "status": "draft — not listed",
+          "listing": "listings/all-kits-bundle.md"
+        },
+        "gumroad": {
+          "productType": "digital product (bundle)",
+          "status": "draft — not listed",
+          "listing": "listings/all-kits-bundle.md"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
+    },
+    {
+      "id": "agentic-income-weekly",
+      "name": "Agentic Income Weekly — the sourced ledger",
+      "kind": "free-subscription",
+      "catalogRef": null,
+      "source": "products/agentic-income-weekly/",
+      "readiness": "pipeline built; issue 001 generated from repo data; signals section needs a sourced research pass each week",
+      "priceProposal": {
+        "usd": 0,
+        "interval": "week",
+        "basis": "repriced to free 2026-12-04: lead magnet; the deep sections (build of the week, Private Intel) live inside agentic-income-lab"
+      },
+      "buyerJob": "Know every Monday which payer terms, platform fees and agent-stack releases changed, and what to do about it.",
+      "valueStack": [
+        "Registry drift: affiliate and payer terms past their re-verification window",
+        "Fee watch for Whop, Gumroad, Polar, Stripe and agent payment rails",
+        "Source health: vault rows that lost confirmation",
+        "Five sourced signals with a do / watch / ignore call",
+        "One build of the week tied to a playbook"
+      ],
+      "honestLimits": [
+        "Every signal carries an https source and date or it does not ship",
+        "No earnings claims"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "free membership with a feed/forum where each issue is posted",
+          "status": "draft — not listed",
+          "listing": "listings/agentic-income-weekly.md"
+        },
+        "gumroad": {
+          "productType": "free newsletter product",
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
+    },
+    {
+      "id": "agentic-income-lab",
+      "name": "Agentic Income Lab",
+      "kind": "membership",
+      "catalogRef": null,
+      "source": "products/storefronts/listings/agentic-income-lab.md",
+      "readiness": "listing ready; contents are the SKUs above, each with its own readiness",
+      "priceProposal": {
+        "usd": 49,
+        "interval": "month",
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing",
+        "annualUsd": 390
+      },
+      "buyerJob": "Build agentic income systems alongside operators who show receipts, with every kit and the weekly report included.",
+      "includes": [
+        "agentic-income-weekly",
+        "open-agent-stack",
+        "hardened-skill-pack",
+        "notion-income-os",
+        "income-stream-playbooks",
+        "private-intel"
+      ],
+      "valueStack": [
+        "Every rung-1 kit and every future kit while subscribed",
+        "Agentic Income Weekly and the monthly Private Intel brief",
+        "Build-log channel: post a receipt, get a review",
+        "Monthly live teardown of one member system (recorded)"
+      ],
+      "honestLimits": [
+        "Live teardown cadence starts only once a host is scheduled; listing says so until then"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "membership: content + forum + chat + livestream apps",
+          "status": "draft — not listed",
+          "listing": "listings/agentic-income-lab.md",
+          "why": "Whop is built for community + product bundles with marketplace distribution (knowledge/07-field-dossier.md)."
+        },
+        "gumroad": {
+          "status": "not planned"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "20%"
+    },
+    {
+      "id": "blueprint",
+      "name": "Agentic Income Blueprint",
+      "kind": "digital-download",
+      "catalogRef": "blueprint",
+      "source": "products/blueprint/",
+      "readiness": "payload complete",
+      "priceProposal": {
+        "usd": 67,
+        "interval": null,
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "Run the full operating desk: workspace, comparison matrix, verified payer catalog, offer ladder, fail-closed fulfillment.",
+      "valueStack": [
+        "7-file operating desk",
+        "12-row verified recurring-payer CSV",
+        "offer and waitlist ladder schema",
+        "SHA-256 MANIFEST.json"
+      ],
+      "honestLimits": [
+        "Scenario tables are labeled assumptions, never income promises"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#blueprint"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "private-intel",
+      "name": "Private Intel",
+      "kind": "subscription",
+      "catalogRef": "private-intel",
+      "source": "products/private-intel/",
+      "readiness": "built; one brief on file (2026-06)",
+      "priceProposal": {
+        "usd": 19,
+        "interval": "month",
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "A monthly operator briefing on payer-term drift, landscape changes and a priority watchlist.",
+      "valueStack": [
+        "monthly dated brief",
+        "priority watchlist",
+        "member Q&A window"
+      ],
+      "honestLimits": [
+        "Intelligence, not hype; demand still being tested (vault exp-002)"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "membership (recurring)",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#private-intel"
+        },
+        "gumroad": {
+          "status": "not planned"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "20%"
+    },
+    {
+      "id": "agent-team-pro",
+      "name": "Agent Team Pro",
+      "kind": "digital-download",
+      "catalogRef": "agent-team-pro",
+      "source": "products/agent-team-pro/",
+      "readiness": "payload not assembled — do not list",
+      "priceProposal": {
+        "usd": 129,
+        "interval": null,
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "Premium delivery crew: role profiles, loop contracts, isolation workflows, regression evals.",
+      "valueStack": [
+        "5 role profiles",
+        "4 loop contract templates",
+        "branch isolation workflows",
+        "regression gates",
+        "12 months of updates"
+      ],
+      "honestLimits": [
+        "Not for sale until the payload exists"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download + license key",
+          "status": "later"
+        },
+        "gumroad": {
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
+    },
+    {
+      "id": "agent-deploy-kit",
+      "name": "Agent Deploy Kit — Hermes on your VPS, done properly",
+      "kind": "digital-download",
+      "catalogRef": null,
+      "source": "products/open-agent-stack/ (base) + planned additions",
+      "readiness": "planned — not for sale",
+      "priceProposal": {
+        "usd": 497,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing"
+      },
+      "buyerJob": "A production Hermes Agent deployment on a VPS with a cost meter, kill switch, five workflows and a 30-day patch feed.",
+      "valueStack": [
+        "Everything in open-agent-stack",
+        "Recorded end-to-end VPS deploy",
+        "Cost meter and spend alarms",
+        "Tested kill switch",
+        "Five production workflows including a clip-pipeline workflow",
+        "OpenClaw-to-Hermes migration runbook tested on a real workspace",
+        "30-day patch feed"
+      ],
+      "honestLimits": [
+        "Not built: recorded deploy, cost meter, patch feed and two workflows do not exist yet. Do not list until they do."
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download + 30-day membership for the patch feed",
+          "status": "later"
+        },
+        "gumroad": {
+          "status": "not planned"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
+    },
+    {
+      "id": "claims-guard-pack",
+      "name": "Claims Guard Pack",
+      "kind": "digital-download",
+      "catalogRef": "claims-guard-pack",
+      "source": "products/claims-guard-pack/",
+      "readiness": "built upstream — zip packaging pending",
+      "priceProposal": {
+        "usd": 39,
+        "interval": null,
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "Gate every piece of business copy through five checks before it ships.",
+      "valueStack": [
+        "one skill, five gates, pass/warn/fail with corrections"
+      ],
+      "honestLimits": [
+        "Source is MIT and public; the purchase is the packaged, versioned edition",
+        "Not legal advice"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#claims-guard-pack"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "40%"
+    },
+    {
+      "id": "abos-pack-bundle",
+      "name": "Agentic Business OS Pack Bundle",
+      "kind": "digital-download",
+      "catalogRef": "abos-pack-bundle",
+      "source": "products/abos-pack-bundle/",
+      "readiness": "built upstream — zip packaging pending",
+      "priceProposal": {
+        "usd": 99,
+        "interval": null,
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "Four skill packs that give a founder a gate, a memory, a design contract and a weekly rhythm.",
+      "valueStack": [
+        "Claims Guard",
+        "Business Intelligence",
+        "Design Contract",
+        "Weekly Rhythm",
+        "registry + install guide"
+      ],
+      "honestLimits": [
+        "Skill files, not software",
+        "Source is MIT and public"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#abos-pack-bundle"
+        },
+        "gumroad": {
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
+    },
+    {
+      "id": "vibe-os-pack",
+      "name": "Vibe OS Pack",
+      "kind": "digital-download",
+      "catalogRef": "vibe-os-pack",
+      "source": "products/vibe-os-pack/",
+      "readiness": "built upstream — zip packaging pending",
+      "priceProposal": {
+        "usd": 24,
+        "interval": null,
+        "basis": "decided — matches catalog.json"
+      },
+      "buyerJob": "Turn a target state into a concrete AI-music prompt plus optional tone layering.",
+      "valueStack": [
+        "3 Claude Code skills",
+        "4 Python audio tools",
+        "research-cited docs",
+        "2 example sessions"
+      ],
+      "honestLimits": [
+        "Not medical or therapeutic",
+        "Needs your own Suno (or similar) account"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "digital download",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#vibe-os-pack"
+        },
+        "gumroad": {
+          "productType": "digital product",
+          "status": "later"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "30%"
+    },
+    {
+      "id": "implementation-sprint",
+      "name": "Revenue System Implementation Sprint",
+      "kind": "service",
+      "catalogRef": null,
+      "source": "products/implementation-sprint/",
+      "readiness": "scope defined; sold by application only",
+      "priceProposal": {
+        "usd": 2500,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing; quoted per scope after application",
+        "rangeUsd": [
+          2500,
+          5000
+        ]
+      },
+      "buyerJob": "Have the offer or comparison surface built in your own repository in ten working days.",
+      "valueStack": [
+        "scope brief and unit-economics worksheet",
+        "isolated-branch implementation",
+        "verification tests",
+        "preview URL and handoff"
+      ],
+      "honestLimits": [
+        "No revenue or traffic guarantees",
+        "No custody of your payment or DNS accounts"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "application form → manual invoice (no instant checkout)",
+          "status": "draft — not listed",
+          "listing": "listings/catalog-crossposts.md#implementation-sprint"
+        },
+        "gumroad": {
+          "status": "not planned"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
+    },
+    {
+      "id": "private-build-license",
+      "name": "Private build or system license",
+      "kind": "service",
+      "catalogRef": null,
+      "source": "products/implementation-sprint/",
+      "readiness": "by application only",
+      "priceProposal": {
+        "usd": 10000,
+        "interval": null,
+        "basis": "repriced 2026-12-04 from the market-research pass (/mnt/project-files/research/agentic-income-offer-map.html); human confirms before listing; floor, quoted per scope"
+      },
+      "buyerJob": "License the operating system or commission a private build for a team.",
+      "valueStack": [
+        "scoped private build or license of the operating desk and skill library",
+        "custom gates and evals",
+        "handoff and maintenance plan"
+      ],
+      "honestLimits": [
+        "No outcome guarantees",
+        "Application and human scoping first"
+      ],
+      "channels": {
+        "whop": {
+          "productType": "application form → manual invoice",
+          "status": "later"
+        },
+        "gumroad": {
+          "status": "not planned"
+        },
+        "notion": {
+          "status": "not planned"
+        }
+      },
+      "whopAffiliateRate": "none"
+    }
+  ],
+  "pricingResearch": {
+    "source": "Map agentic income market and offers thread, 2026-12-04",
+    "file": "/mnt/project-files/research/agentic-income-offer-map.html",
+    "anchors": [
+      "Whop Trends, AI automation agency programs, 30 days to 2026-12-02: $1.35M across 38 sellers, -45.7% vs prior 30 days, $1,947 average order, $602 median seller, 11% returning customers (https://whop.com/trends/products/ai_automation_agency_program/)",
+      "Paid AI-income offers cluster at $99-329/month or $500-7,150 one-off",
+      "Vetted skill packs ~$29; commodity skill bundles ~$3.50 (https://www.etsy.com/market/ai_skills_bundle)",
+      "Notion templates $9-29 typical (https://www.pocketsflow.com/blog/best-platform-to-sell-notion-templates)"
+    ],
+    "sophistication": "AI-income claim at Schwartz stage 5 (identification and receipts win); hardened open-source agent stacks at stage 3 (a named mechanism still sells).",
+    "positioning": "Identify with the sceptical builder; make proof structural: every number is sourced, dated and labelled verified, platform data or self-reported, or it is not shown.",
+    "competitorScan": "/mnt/project-files/neo-competitor-scan-Claude-2026-12-04.md"
+  },
+  "affiliatePolicy": {
+    "_comment": "Whop affiliate rates we set as the seller (outbound recruiting), from the research pass. Human sets them in the Whop dashboard.",
+    "kits29to79": "40%",
+    "memberships": "20%",
+    "services": "none"
+  },
+  "channelStrategy": {
+    "_comment": "From the BrowserOS neo competitor scan, 2026-12-04.",
+    "whop": "checkout and community, not discovery: Claude Code kits on Whop show 1–6 members each. Point GitHub READMEs and Gumroad traffic at the Whop store.",
+    "gumroad": "review engine: lead with the $0+ sampler and Starter Kit; paid products with traction sell at $12–79.",
+    "notion": "Notion Income OS only."
+  }
+}
