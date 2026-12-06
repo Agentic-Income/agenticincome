@@ -98,6 +98,12 @@ for (const sku of manifest.skus.filter((s) => s.delivery?.productPage)) {
     deliveryStatus: d.status || '',
     whopListed: sku.channels?.whop?.status === 'listed',
     whopUrl: sku.channels?.whop?.url || null,
+    // schema.org Offer availability. Nothing is purchasable until the Whop listing is live,
+    // so an unlisted kit says OutOfStock (no order can be placed, not even a pre-order).
+    schemaAvailability:
+      sku.channels?.whop?.status === 'listed' && sku.channels?.whop?.url
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
     quickstart: d.quickstart || [],
     freeAlternative: d.freeAlternative || null,
     tests: repoDir ? countTests(repoDir) : repos.reduce((n, r) => n + countTests(path.join(root, 'kits', r.split('/')[1])), 0),
@@ -140,6 +146,7 @@ export type KitPage = {
   deliveryStatus: string
   whopListed: boolean
   whopUrl: string | null
+  schemaAvailability: 'https://schema.org/InStock' | 'https://schema.org/OutOfStock'
   quickstart: string[]
   freeAlternative: { label: string; href: string | null; note: string } | null
   tests: number

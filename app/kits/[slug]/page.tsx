@@ -5,6 +5,8 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
 import { KIT_PAGES, WHOP_STORE_URL, getKitPage } from '@/lib/kit-pages'
+import { jsonLdScriptBody, kitProductJsonLd } from '@/lib/kit-jsonld'
+import { site } from '@/lib/site'
 
 type KitPageProps = { params: Promise<{ slug: string }> }
 
@@ -47,6 +49,7 @@ export default async function KitDetail({ params }: KitPageProps) {
 
   return (
     <div className="py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScriptBody(kitProductJsonLd(kit, site.url)) }} />
       <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
         <Link href="/kits" className="kit-inline-link">Kits</Link>
         <span aria-hidden="true"> / </span>
