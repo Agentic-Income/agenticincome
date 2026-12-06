@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
-import { KIT_PAGES, WHOP_STORE_URL, getKitPage } from '@/lib/kit-pages'
+import { KIT_PAGES, getKitPage } from '@/lib/kit-pages'
+import { whopStoreUrl, withUtm } from '@/lib/storefront'
 import { jsonLdScriptBody, kitProductJsonLd } from '@/lib/kit-jsonld'
 import { site } from '@/lib/site'
 
@@ -24,14 +25,6 @@ export async function generateMetadata({ params }: KitPageProps): Promise<Metada
     alternates: { canonical: `/kits/${kit.slug}` },
     openGraph: { ...baseOpenGraph, title: kit.name, description: kit.buyerJob, url: `/kits/${kit.slug}` },
   }
-}
-
-function withUtm(url: string, slug: string) {
-  const u = new URL(url)
-  u.searchParams.set('utm_source', 'agenticincome.ai')
-  u.searchParams.set('utm_medium', 'site')
-  u.searchParams.set('utm_campaign', `kit-${slug}`)
-  return u.toString()
 }
 
 export default async function KitDetail({ params }: KitPageProps) {
@@ -65,7 +58,7 @@ export default async function KitDetail({ params }: KitPageProps) {
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">{kit.buyerJob}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             {canBuy ? (
-              <a href={withUtm(kit.whopUrl!, kit.slug)} className="cta">Get it on Whop</a>
+              <a href={withUtm(kit.whopUrl!, { campaign: `kit-${kit.slug}` })} className="cta">Get it on Whop</a>
             ) : canClone ? (
               <a href={repoUrl!} className="cta">Clone on GitHub</a>
             ) : kit.inspector ? (
@@ -99,7 +92,7 @@ export default async function KitDetail({ params }: KitPageProps) {
             <div><dt className="text-[11px] text-muted">Tests</dt><dd className="mt-1 font-mono text-lg tabular-nums text-ink">{kit.tests}</dd></div>
             <div><dt className="text-[11px] text-muted">Repos</dt><dd className="mt-1 font-mono text-lg tabular-nums text-ink">{kit.repos.length}</dd></div>
           </dl>
-          <a href={withUtm(WHOP_STORE_URL, kit.slug)} className="mt-4 inline-flex text-xs font-semibold text-accent kit-inline-link">
+          <a href={whopStoreUrl({ campaign: `kit-${kit.slug}` })} className="mt-4 inline-flex text-xs font-semibold text-accent kit-inline-link">
             Visit the Agentic Income store on Whop
           </a>
         </aside>
