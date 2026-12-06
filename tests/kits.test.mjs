@@ -53,3 +53,35 @@ test('the All Kits Bundle has a kit page that lists exactly the paid kits it del
   assert.equal(page.standaloneTotalUsd, page.includes.reduce((n, s) => n + getKitPage(s).priceUsd, 0));
   for (const s of page.includes) assert.ok(page.repos.includes(manifest.skus.find((x) => x.delivery?.productPage === `/kits/${s}`).delivery.repo));
 });
+
+test('products/open-agent-stack/skills matches the kit skills (pnpm kits:check guards drift)', async () => {
+  const { skillDrift, SKILLS_SOURCE, PRODUCT_PAYLOAD } = await import('../scripts/sync-product-skills.mjs');
+  assert.deepEqual(skillDrift(SKILLS_SOURCE, join(PRODUCT_PAYLOAD, 'skills')), []);
+  assert.deepEqual(skillDrift(SKILLS_SOURCE, join(KITS, 'open-agent-stack-kit', 'skills')), []);
+  const r = spawnSync(process.execPath, ['scripts/sync-product-skills.mjs', '--check'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert.match(pkg.scripts['kits:check'], /sync-product-skills\.mjs --check/);
+  assert.match(pkg.scripts['kits:build'], /sync-product-skills\.mjs(?! --check)/);
+});
+
+test('skillDrift reports an edited, missing or extra skill file', async () => {
+  const { skillDrift } = await import('../scripts/sync-product-skills.mjs');
+  const { mkdtempSync, cpSync, writeFileSync, rmSync, appendFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const tmp = mkdtempSync(join(tmpdir(), 'skill-drift-'));
+  try {
+    cpSync('kits/agentic-income-skill-pack/skills', join(tmp, 'skills'), { recursive: true });
+    assert.deepEqual(skillDrift('kits/agentic-income-skill-pack/skills', join(tmp, 'skills')), []);
+    appendFileSync(join(tmp, 'skills', 'claims-gate', 'eval.md'), '\nlocal edit\n');
+    rmSync(join(tmp, 'skills', 'listing-qa', 'permissions.json'));
+    writeFileSync(join(tmp, 'skills', 'stray.md'), 'x');
+    assert.deepEqual(skillDrift('kits/agentic-income-skill-pack/skills', join(tmp, 'skills')), [
+      'claims-gate/eval.md: differs',
+      'listing-qa/permissions.json: missing from copy',
+      'stray.md: not in source',
+    ]);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
