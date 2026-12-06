@@ -19,7 +19,17 @@ export const BANNED_CLAIMS = [
   /\breplace your (salary|job|income)\b/i,
   /\bguaranteed (income|returns?|results|profits?|earnings)\b/i,
   /\bset[- ]and[- ]forget\b/i,
+  // Phrases from the legacy Whop store copy (see listings/whop-store-profile.md).
+  /\bgenerates?\s+passive income\b/i,
+  /\bminimal (ongoing )?effort\b/i,
+  /\bfinancial (independence|freedom)\b/i,
+  /\blifetime updates\b/i,
+  /\bsave\s+\d+\s?%/i, // discount anchors against a price that was never charged
+  /~~\s*\$\s?\d/, // struck-through reference prices
 ];
+// Listing files may quote removed copy for the editor inside this block; nothing else is exempt.
+export const REMOVED_CLAIMS_START = '<!-- removed-claims:start -->';
+export const REMOVED_CLAIMS_END = '<!-- removed-claims:end -->';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const firstPath = (s) => String(s ?? '').split(/\s/)[0].replace(/#.*$/, '');
@@ -33,11 +43,18 @@ export function loadAll(root = ROOT) {
   return { manifest: readJson(join(sf, 'manifest.json')), catalog: readJson(join(root, 'products', 'catalog.json')), listings, root };
 }
 
-export function claimHits(text) {
+export function claimHits(text, { allowRemovedClaimsBlock = false } = {}) {
   const hits = [];
+  let quoting = false;
   text.split('\n').forEach((line, i) => {
-    for (const re of BANNED_CLAIMS) if (re.test(line)) hits.push({ line: i + 1, text: line.trim(), rule: String(re) });
+    const t = line.trim();
+    if (allowRemovedClaimsBlock && t === REMOVED_CLAIMS_START) { quoting = true; return; }
+    if (allowRemovedClaimsBlock && t === REMOVED_CLAIMS_END) { quoting = false; return; }
+    // Inside the block only checklist lines that say "Removed" are exempt.
+    if (quoting && /^- \[[ x]\] Removed\b/.test(t)) return;
+    for (const re of BANNED_CLAIMS) if (re.test(line)) hits.push({ line: i + 1, text: t, rule: String(re) });
   });
+  if (allowRemovedClaimsBlock && quoting) hits.push({ line: text.split('\n').length, text: 'unclosed removed-claims block', rule: 'removed-claims' });
   return hits;
 }
 
@@ -87,7 +104,7 @@ export function validate({ manifest, catalog, listings, root = ROOT }) {
   }
   for (const id of ids) if (!placed.has(id)) errors.push(`ladder: ${id} is on no rung`);
   // Files starting with _ document the rules (and so quote the banned phrases); they are not listing copy.
-  for (const [file, text] of Object.entries(listings)) if (!file.startsWith('_')) for (const h of claimHits(text)) errors.push(`listings/${file}:${h.line}: banned claim "${h.text}"`);
+  for (const [file, text] of Object.entries(listings)) if (!file.startsWith('_')) for (const h of claimHits(text, { allowRemovedClaimsBlock: true })) errors.push(`listings/${file}:${h.line}: banned claim "${h.text}"`);
   return errors;
 }
 
