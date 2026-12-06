@@ -1,0 +1,46 @@
+{
+  "week": "2026-W50",
+  "researchedAt": "2026-12-06",
+  "signals": [
+    {
+      "title": "Claude Sonnet 4.5 retired on the Claude API",
+      "what": "As of November 30, 2026, claude-sonnet-4-5-20250929 and claude-sonnet-4-5 are retired on the Claude API and every request to them returns an error; Anthropic recommends Claude Sonnet 5.5.",
+      "why": "Search your agent configs, env vars and fallback chains for sonnet-4-5 model IDs and move them to Sonnet 5.5 using the migration guide; check the deprecations page for dates on Bedrock, Vertex and other platforms.",
+      "call": "do",
+      "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+      "sourceDate": "2026-11-30"
+    },
+    {
+      "title": "Fast mode removed for Claude Opus 4.8",
+      "what": "Since November 30, 2026, requests to claude-opus-4-8 with speed: \"fast\" return an error; Opus 4.8 itself stays available, and fast mode continues on Claude Opus 5.5. Managed Agents that set fast mode on Opus 4.8 need an update, which creates a new agent version.",
+      "why": "Either drop the speed parameter from Opus 4.8 calls or move those agents to Opus 5.5, and check any fast-mode fallback entries that point at Opus 4.8.",
+      "call": "do",
+      "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+      "sourceDate": "2026-11-30"
+    },
+    {
+      "title": "Claude Code 2.1.335: add a remote MCP server as a claude.ai connector from the terminal",
+      "what": "Claude Code v2.1.335 adds claude mcp add --web, which registers a remote MCP server as a claude.ai connector from your terminal on paid plans, plus Tab completion for /model, /effort, /mcp and other arguments.",
+      "why": "If you ship an MCP server, test the --web path so users can add it to claude.ai in one command, and update your install docs once it works.",
+      "call": "watch",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "sourceDate": "2026-12-03"
+    },
+    {
+      "title": "Anthropic Terraform provider in beta, including Managed Agents resources",
+      "what": "Anthropic launched a Terraform provider in beta (source address anthropics/anthropic) that manages workspaces, service accounts and Workload Identity Federation, plus Claude Managed Agents resources such as agents, environments, vaults and skills.",
+      "why": "If you run more than a few agents, try defining them and their vaults in Terraform so changes are reviewed and reproducible; keep it out of production pipelines until the beta settles.",
+      "call": "watch",
+      "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+      "sourceDate": "2026-12-03"
+    },
+    {
+      "title": "OpenAI API adds Health alerts",
+      "what": "OpenAI released Health alerts, which notify platform users when chosen metrics cross thresholds or certain events fire, through configured notification channels.",
+      "why": "Set alerts on the metrics that matter for unattended agent runs so failures or spikes reach you before customers notice.",
+      "call": "watch",
+      "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+      "sourceDate": "2026-12-03"
+    }
+  ]
+}
