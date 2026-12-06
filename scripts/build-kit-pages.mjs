@@ -56,6 +56,8 @@ function countTests(repoDir) {
 }
 
 const kits = []
+const skuById = new Map(manifest.skus.map((s) => [s.id, s]))
+const slugOf = (sku) => sku.delivery.productPage.replace('/kits/', '')
 for (const sku of manifest.skus.filter((s) => s.delivery?.productPage)) {
   const d = sku.delivery
   const slug = d.productPage.replace('/kits/', '')
@@ -79,6 +81,14 @@ for (const sku of manifest.skus.filter((s) => s.delivery?.productPage)) {
       totalLines: lines.length,
       excerpt,
     }
+  })
+  // A bundle lists the SKUs it contains; each must have its own kit page and ship from one
+  // of the bundle's repos, so the bundle page can never name a kit it does not deliver.
+  const included = (sku.includes || []).map((id) => {
+    const inc = skuById.get(id)
+    if (!inc?.delivery?.productPage) throw new Error(`${sku.id}: included sku ${id} has no kit page`)
+    if (!repos.includes(inc.delivery.repo)) throw new Error(`${sku.id}: included sku ${id} ships from ${inc.delivery.repo}, which is not in delivery.repos`)
+    return inc
   })
   const repoName = d.repo ? d.repo.split('/')[1] : `${repos.length} repositories`
   kits.push({
@@ -104,6 +114,8 @@ for (const sku of manifest.skus.filter((s) => s.delivery?.productPage)) {
       sku.channels?.whop?.status === 'listed' && sku.channels?.whop?.url
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
+    includes: included.map(slugOf),
+    standaloneTotalUsd: included.length ? included.reduce((n, inc) => n + inc.priceProposal.usd, 0) : null,
     quickstart: d.quickstart || [],
     freeAlternative: d.freeAlternative || null,
     tests: repoDir ? countTests(repoDir) : repos.reduce((n, r) => n + countTests(path.join(root, 'kits', r.split('/')[1])), 0),
@@ -147,6 +159,8 @@ export type KitPage = {
   whopListed: boolean
   whopUrl: string | null
   schemaAvailability: 'https://schema.org/InStock' | 'https://schema.org/OutOfStock'
+  includes: string[]
+  standaloneTotalUsd: number | null
   quickstart: string[]
   freeAlternative: { label: string; href: string | null; note: string } | null
   tests: number

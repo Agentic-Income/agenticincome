@@ -37,3 +37,19 @@ test('lib/kit-pages.ts and listing delivery blocks match the manifest and kits',
     assert.equal(r.status, 0, `${script}: ${r.stderr || r.stdout}`);
   }
 });
+
+test('the All Kits Bundle has a kit page that lists exactly the paid kits it delivers', async () => {
+  const { KIT_PAGES, getKitPage } = await import('../lib/kit-pages.ts');
+  const manifest = JSON.parse(readFileSync('products/storefronts/manifest.json', 'utf8'));
+  const sku = manifest.skus.find((s) => s.id === 'all-kits-bundle');
+  const page = getKitPage('all-kits-bundle');
+  assert.ok(page, 'no /kits/all-kits-bundle page');
+  assert.equal(page.priceUsd, sku.priceProposal.usd);
+  assert.equal(page.whopListed, false);
+  assert.ok(page.honestLimits.length > 0);
+  const paid = KIT_PAGES.filter((k) => k.priceUsd > 0 && k.includes.length === 0).map((k) => k.slug).sort();
+  assert.deepEqual([...page.includes].sort(), paid);
+  assert.equal(page.includes.length, 4);
+  assert.equal(page.standaloneTotalUsd, page.includes.reduce((n, s) => n + getKitPage(s).priceUsd, 0));
+  for (const s of page.includes) assert.ok(page.repos.includes(manifest.skus.find((x) => x.delivery?.productPage === `/kits/${s}`).delivery.repo));
+});

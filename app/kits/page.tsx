@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 const priceLabel = (usd: number) => (usd === 0 ? 'Free' : `$${usd}`)
 
 export default function KitsIndex() {
-  const singles = KIT_PAGES.filter((k) => k.inspector)
-  const bundle = KIT_PAGES.find((k) => !k.inspector)
+  const singles = KIT_PAGES.filter((k) => k.inspector && k.includes.length === 0)
+  const bundle = KIT_PAGES.find((k) => k.includes.length > 0)
 
   return (
     <div className="py-16">
@@ -70,8 +70,16 @@ export default function KitsIndex() {
                 <Link href={`/kits/${bundle.slug}`} className="kit-card-link">{bundle.name}</Link>
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{bundle.buyerJob}</p>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                {bundle.includes.map((slug) => KIT_PAGES.find((k) => k.slug === slug)?.name).filter(Boolean).join(', ')}.
+              </p>
             </div>
-            <span className="font-mono text-2xl font-semibold tabular-nums text-ink">{priceLabel(bundle.priceUsd)}</span>
+            <div className="shrink-0 md:text-right">
+              <span className="font-mono text-2xl font-semibold tabular-nums text-ink">{priceLabel(bundle.priceUsd)}</span>
+              {bundle.standaloneTotalUsd ? (
+                <p className="mt-1 font-mono text-xs tabular-nums text-muted">${bundle.standaloneTotalUsd} if bought separately</p>
+              ) : null}
+            </div>
           </div>
         </section>
       ) : null}

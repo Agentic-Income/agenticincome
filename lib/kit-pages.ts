@@ -20,6 +20,8 @@ export type KitPage = {
   whopListed: boolean
   whopUrl: string | null
   schemaAvailability: 'https://schema.org/InStock' | 'https://schema.org/OutOfStock'
+  includes: string[]
+  standaloneTotalUsd: number | null
   quickstart: string[]
   freeAlternative: { label: string; href: string | null; note: string } | null
   tests: number
@@ -61,6 +63,8 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [],
+    "standaloneTotalUsd": null,
     "quickstart": [
       "node bin/oas.mjs doctor",
       "node bin/oas.mjs init hermes --dir ./stack --backend docker",
@@ -347,6 +351,8 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [],
+    "standaloneTotalUsd": null,
     "quickstart": [
       "node bin/skillpack.mjs validate",
       "node bin/skillpack.mjs verify",
@@ -594,6 +600,8 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [],
+    "standaloneTotalUsd": null,
     "quickstart": [
       "git clone https://github.com/Agentic-Income/agentic-income-skills-sampler",
       "node bin/skillpack.mjs validate",
@@ -864,6 +872,8 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [],
+    "standaloneTotalUsd": null,
     "quickstart": [
       "node bin/notion-os.mjs validate",
       "export NOTION_TOKEN=secret_...",
@@ -1094,6 +1104,8 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [],
+    "standaloneTotalUsd": null,
     "quickstart": [
       "node bin/streams.mjs new my-stream.json",
       "node bin/streams.mjs score my-stream.json",
@@ -1312,6 +1324,13 @@ export const KIT_PAGES: KitPage[] = [
     "whopListed": false,
     "whopUrl": null,
     "schemaAvailability": "https://schema.org/OutOfStock",
+    "includes": [
+      "hardened-skill-pack",
+      "notion-income-os",
+      "open-agent-stack",
+      "income-stream-playbooks"
+    ],
+    "standaloneTotalUsd": 196,
     "quickstart": [],
     "freeAlternative": {
       "label": "Any single kit, or the free sampler",
