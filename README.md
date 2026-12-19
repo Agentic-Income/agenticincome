@@ -142,6 +142,7 @@ The reusable, public operating contract remains [agentic-income-skills](https://
 3. **Self-serve products:** Starter Kit (free), Income Architecture Blueprint ($67), Agent Team Pro ($129), and Private Intel ($19/mo). Paid access remains visibly unavailable until checkout is connected.
 4. **Disclosed affiliate research:** recommendations that survive without the incentive. Compensated destinations are labeled before the click, with a non-affiliate alternative named when one exists.
 5. **Implementation Sprint:** scope-first agent-system delivery documented with acceptance and evidence.
+6. **Kits as repositories:** each paid kit is a private GitHub repository with a CLI, tests, CI and a SHA-256 manifest; the skills sampler is public and MIT. Source lives in [`kits/`](kits/README.md), product pages at [agenticincome.ai/kits](https://agenticincome.ai/kits?utm_source=github&utm_medium=readme&utm_campaign=agenticincome).
 
 No earnings claims anywhere. We sell machinery and education, never outcomes.
 

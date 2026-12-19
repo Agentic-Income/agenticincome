@@ -22,6 +22,7 @@ export const site = {
     { label: 'Operate', href: '/operate' },
     { label: 'Proof', href: '/proof' },
     { label: 'Offers', href: '/offers' },
+    { label: 'Kits', href: '/kits' },
     { label: 'Trust', href: '/trust' },
     { label: 'Pack', href: '/pack' },
   ],

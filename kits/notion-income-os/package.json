@@ -1,0 +1,15 @@
+{
+  "name": "notion-income-os",
+  "version": "1.0.0",
+  "description": "Notion Income OS: eight related databases for income streams, experiments, offers, payers, leads, fees, decisions and weekly reviews, provisioned into your workspace with one command.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bin": { "notion-os": "bin/notion-os.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node bin/notion-os.mjs validate",
+    "check": "node bin/notion-os.mjs validate && node bin/verify.mjs && node --test"
+  }
+}

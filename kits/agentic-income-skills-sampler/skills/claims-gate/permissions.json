@@ -1,0 +1,20 @@
+{
+  "skill": "claims-gate",
+  "version": "0.1.0",
+  "reads": [
+    "the copy under review"
+  ],
+  "writes": [
+    "review table in the response or drafts/claims-*.md"
+  ],
+  "network": [
+    "none"
+  ],
+  "secrets": [],
+  "outbound_actions": [],
+  "human_gate": "Every output is a draft; a person performs any send, publish, edit or payment.",
+  "never": [
+    "rewrite beyond the flagged lines",
+    "approve its own changes"
+  ]
+}

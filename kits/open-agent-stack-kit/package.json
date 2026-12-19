@@ -1,0 +1,16 @@
+{
+  "name": "open-agent-stack-kit",
+  "version": "1.0.0",
+  "description": "Self-hosted agent stack for income workflows: inspect-first setup for Hermes Agent, OpenClaw and BrowserOS neo, a checkable twelve-control security baseline, skill vetting and six hardened skills.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bin": { "oas": "bin/oas.mjs", "skillpack": "bin/skillpack.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "doctor": "node bin/oas.mjs doctor",
+    "check": "node bin/skillpack.mjs validate && node bin/skillpack.mjs verify && node --test",
+    "manifest": "node bin/skillpack.mjs manifest"
+  }
+}

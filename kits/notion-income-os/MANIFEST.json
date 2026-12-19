@@ -1,0 +1,33 @@
+{
+  "product": "notion-income-os",
+  "algorithm": "sha256",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/ci.yml": "369822489db0090946ec1b2a1674ecddb9ed7311dbe6c09fce02e0545e9e9563",
+    ".github/workflows/release.yml": "a62cb66a7f8ba82468b2962fd7f51814b0c390c4c8a0cd57cca0d517b2e423b5",
+    ".gitignore": "981d10f49906eb3df9c5e922ed1aa59b5628145cbc2ef40a73df617dd21fec8b",
+    "CHANGELOG.md": "090e8a135902a11fb7e9cb452b43a439e09194f9cba62df68a184cd07fd7b080",
+    "LICENSE.md": "11eabcae23e89f8ca15ae181b33132b4ef7ea04b0124cfd90628aa37840ea4e6",
+    "README.md": "95ab8b8f75fd6c14a15fae6de2cd8a2a4bf65bd244168dc9b791de9ed537af17",
+    "bin/notion-os.mjs": "01f002db331eb747903d3369e638de200f54d8e53f50fb64b5d13c31fc4a8bf8",
+    "bin/verify.mjs": "1f5c0bf59899e308a5c5c871576baab1a29acd45be9a0693b9ce2737a69a7c1d",
+    "csv/decisions.csv": "9b2d580d17697ace0a41c10ce354465752572fba28da4d641dcf737a0b883829",
+    "csv/experiments.csv": "63eb108e31d5e5d689fac00ec957677505614a10c33042f2eee68ce57dfa9e4a",
+    "csv/fee-calculator.csv": "820f0da744e82b1afbbb45f309c75b57a1cf6b9473b5794741147b2b2cf606cc",
+    "csv/leads.csv": "9f840b12507fdd56371955e0d75814a4504778a624510aed346b58f9c880be75",
+    "csv/offers.csv": "10f3fc0e2c4ecc406bf79a8b9a91d424a59d7a6c5a47f499d91cb9390753505e",
+    "csv/payers.csv": "e14d675cc4221bc70b00cb73f0ed9c8828a73a786c92809d4f04a914f98ebaf0",
+    "csv/streams.csv": "e68905577d23d6ef7ac316ef228c2aacc7d25ca18722e893a87c201da07211d5",
+    "csv/weekly-reviews.csv": "db91d1a58352991269ba0ac008e1913bfd79eece2fc946487217bd0721696c91",
+    "docs/01-build-guide.md": "38a2db088c0d8482d1b58cf6cb6d0b60c98d82a829fed622311321a551dd4679",
+    "docs/02-property-spec.md": "3aee56be990215a1973af946007416079f36ea71655110ffa94abd896b11f9f3",
+    "docs/03-rituals.md": "e2d821cc594744b3410a6e0ebdc557adf27da971c5288acc2b6c9a1a7cf409e8",
+    "docs/04-filled-example.md": "b6753e921d2c123d6e0c7eb5cbb86a36b8fc402a7183f0b97a4cad3c7e1ad42c",
+    "lib/claims.mjs": "c77ecc9c16cdfa35e5d91f8c4c8419dc101a256310bc3d9172fffa03398602c1",
+    "lib/income-os.mjs": "e85fbc0c7ef79828186a0efc44c38e9489ef75e169e86a3f458a156310267568",
+    "lib/manifest.mjs": "f124351b299118b00c88e42555feab0616834a43d20000cc377908a03a930744",
+    "package.json": "9cb19947874291b071d35c79d212a2c4ae7d668a803961f2d3c24036a3bc7922",
+    "schema/income-os.json": "8b9992b31142579d571d011ce9b707e048d221bca5dfd7c127fa4bcd401d73e1",
+    "test/income-os.test.mjs": "0ced6e397d8fac20dfb25943228ebebb0cba63ca951694e286e9e85612652759"
+  }
+}

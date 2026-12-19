@@ -60,6 +60,15 @@ export function validate({ manifest, catalog, listings, root = ROOT }) {
     }
     const src = firstPath(s.source);
     if (src && !existsSync(join(root, src))) errors.push(`${at}: source ${src} does not exist`);
+    if (s.delivery) {
+      if (s.delivery.productPage && !/^\/kits\/[a-z0-9-]+$/.test(s.delivery.productPage)) errors.push(`${at}: delivery.productPage must be /kits/<slug>`);
+      for (const r of [s.delivery.repo, ...(s.delivery.repos ?? [])].filter(Boolean)) {
+        if (!/^Agentic-Income\/[a-z0-9-]+$/.test(r)) errors.push(`${at}: delivery repo "${r}" must be Agentic-Income/<name>`);
+        else if (!existsSync(join(ROOT, 'kits', r.split('/')[1], 'package.json'))) errors.push(`${at}: delivery repo ${r} has no kits/${r.split('/')[1]} tree`);
+      }
+      if (!['private', 'public'].includes(s.delivery.visibility)) errors.push(`${at}: delivery.visibility must be private or public`);
+      if (s.delivery.visibility === 'public' && s.priceProposal?.usd > 0) errors.push(`${at}: a paid SKU cannot ship from a public repo`);
+    }
     for (const [ch, cfg] of Object.entries(s.channels ?? {})) {
       if (!CHANNEL_STATUS.has(cfg.status)) errors.push(`${at}: ${ch}.status "${cfg.status}" is not an allowed value`);
       if (cfg.status === 'draft — not listed') {

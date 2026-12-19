@@ -176,7 +176,36 @@
           "status": "not planned"
         }
       },
-      "whopAffiliateRate": "40%"
+      "whopAffiliateRate": "40%",
+      "delivery": {
+        "repo": "Agentic-Income/open-agent-stack-kit",
+        "visibility": "private",
+        "productPage": "/kits/open-agent-stack",
+        "firstCommand": "node bin/oas.mjs doctor",
+        "status": "built in kits/ — repo not created yet",
+        "quickstart": [
+          "node bin/oas.mjs doctor",
+          "node bin/oas.mjs init hermes --dir ./stack --backend docker",
+          "node bin/oas.mjs baseline --root ./stack --check",
+          "node bin/oas.mjs skills install --target hermes"
+        ],
+        "inspect": [
+          "README.md",
+          "bin/oas.mjs",
+          "templates/hermes/install.sh",
+          "baseline/controls.json",
+          "lib/scan.mjs",
+          "skills/claims-gate/permissions.json",
+          "docs/05-security-baseline.md",
+          "test/oas.test.mjs"
+        ],
+        "freeAlternative": {
+          "label": "Each project's own documentation",
+          "href": "https://hermes-agent.nousresearch.com",
+          "note": "Hermes Agent, OpenClaw and BrowserOS are free and documented upstream. The kit adds the inspect-first setup, the checkable baseline, skill vetting and the skills."
+        },
+        "displayName": "Open Agent Stack Kit"
+      }
     },
     {
       "id": "hardened-skill-pack",
@@ -217,7 +246,35 @@
           "status": "not planned"
         }
       },
-      "whopAffiliateRate": "40%"
+      "whopAffiliateRate": "40%",
+      "delivery": {
+        "repo": "Agentic-Income/agentic-income-skill-pack",
+        "visibility": "private",
+        "productPage": "/kits/hardened-skill-pack",
+        "firstCommand": "node bin/skillpack.mjs install --target claude",
+        "status": "built in kits/ — repo not created yet",
+        "quickstart": [
+          "node bin/skillpack.mjs validate",
+          "node bin/skillpack.mjs verify",
+          "node bin/skillpack.mjs install --target claude",
+          "node bin/skillpack.mjs claims landing.md"
+        ],
+        "inspect": [
+          "README.md",
+          "skills/listing-qa/SKILL.md",
+          "skills/listing-qa/permissions.json",
+          "skills/listing-qa/eval.md",
+          "lib/claims.mjs",
+          "bin/skillpack.mjs",
+          "test/checks.test.mjs"
+        ],
+        "freeAlternative": {
+          "label": "The free three-skill sampler",
+          "href": "/kits/skill-pack-sampler",
+          "note": "Half the pack, MIT licensed. Anthropic's public skills repository and the agentskills.io specification are good starting points for writing your own."
+        },
+        "displayName": "Hardened Skill Pack"
+      }
     },
     {
       "id": "skill-pack-sampler",
@@ -257,7 +314,33 @@
           "status": "not planned"
         }
       },
-      "whopAffiliateRate": "none"
+      "whopAffiliateRate": "none",
+      "delivery": {
+        "repo": "Agentic-Income/agentic-income-skills-sampler",
+        "visibility": "public",
+        "productPage": "/kits/skill-pack-sampler",
+        "firstCommand": "node bin/skillpack.mjs validate",
+        "status": "built in kits/ — repo not created yet",
+        "quickstart": [
+          "git clone https://github.com/Agentic-Income/agentic-income-skills-sampler",
+          "node bin/skillpack.mjs validate",
+          "node bin/skillpack.mjs install --target codex"
+        ],
+        "inspect": [
+          "README.md",
+          "skills/claims-gate/SKILL.md",
+          "skills/claims-gate/permissions.json",
+          "skills/registry-drift/eval.md",
+          "lib/registry.mjs",
+          "LICENSE"
+        ],
+        "freeAlternative": {
+          "label": "The agentskills.io specification",
+          "href": "https://agentskills.io/specification",
+          "note": "Write your own skills from the open format the sampler follows."
+        },
+        "displayName": "Skills Sampler"
+      }
     },
     {
       "id": "notion-income-os",
@@ -265,7 +348,7 @@
       "kind": "notion-template",
       "catalogRef": null,
       "source": "products/notion-income-os/",
-      "readiness": "payload complete — Notion duplicate link to be built from the CSVs by a human",
+      "readiness": "payload complete — the provisioner builds the workspace; a Notion Marketplace duplicate link is still a human step",
       "priceProposal": {
         "usd": 49,
         "interval": null,
@@ -279,7 +362,7 @@
         "Formula and relation spec for every property",
         "Weekly review and monthly kill review page templates",
         "Dashboard layout spec with six views",
-        "45-minute build guide (import → relate → views)"
+        "One-command provisioner: creates all eight databases, relations, formulas and rows through the Notion API (or follow the 45-minute manual build guide)"
       ],
       "honestLimits": [
         "Example rows are illustrative structure, not results",
@@ -303,7 +386,34 @@
           "why": "Notion's own marketplace is where template buyers already shop (vault exp-004)."
         }
       },
-      "whopAffiliateRate": "40%"
+      "whopAffiliateRate": "40%",
+      "delivery": {
+        "repo": "Agentic-Income/notion-income-os",
+        "visibility": "private",
+        "productPage": "/kits/notion-income-os",
+        "firstCommand": "node bin/notion-os.mjs provision --parent <page-id>",
+        "status": "built in kits/ — repo not created yet",
+        "quickstart": [
+          "node bin/notion-os.mjs validate",
+          "export NOTION_TOKEN=secret_...",
+          "node bin/notion-os.mjs provision --parent <page-id>"
+        ],
+        "inspect": [
+          "README.md",
+          "schema/income-os.json",
+          "csv/streams.csv",
+          "csv/fee-calculator.csv",
+          "lib/income-os.mjs",
+          "docs/02-property-spec.md",
+          "test/income-os.test.mjs"
+        ],
+        "freeAlternative": {
+          "label": "The manual build guide or a spreadsheet",
+          "href": null,
+          "note": "The CSVs open in any spreadsheet, and the property spec ports to Airtable or Google Sheets. The kit adds the one-command Notion build and validation."
+        },
+        "displayName": "Notion Income OS"
+      }
     },
     {
       "id": "income-stream-playbooks",
@@ -344,7 +454,33 @@
           "status": "later"
         }
       },
-      "whopAffiliateRate": "40%"
+      "whopAffiliateRate": "40%",
+      "delivery": {
+        "repo": "Agentic-Income/income-stream-playbooks",
+        "visibility": "private",
+        "productPage": "/kits/income-stream-playbooks",
+        "firstCommand": "node bin/streams.mjs fees --price 29",
+        "status": "built in kits/ — repo not created yet",
+        "quickstart": [
+          "node bin/streams.mjs new my-stream.json",
+          "node bin/streams.mjs score my-stream.json",
+          "node bin/streams.mjs fees --price 29 --affiliate 0.4"
+        ],
+        "inspect": [
+          "README.md",
+          "docs/00-stream-scorecard.md",
+          "docs/02-digital-product-line.md",
+          "data/fees.json",
+          "lib/streams.mjs",
+          "test/streams.test.mjs"
+        ],
+        "freeAlternative": {
+          "label": "The platforms' own fee and seller pages",
+          "href": "https://docs.whop.com/fees",
+          "note": "Every fee in the playbooks links to its official page. The chapters add the comparison, the labor floor and the stop rule."
+        },
+        "displayName": "Income Stream Playbooks"
+      }
     },
     {
       "id": "all-kits-bundle",
@@ -390,7 +526,24 @@
           "status": "not planned"
         }
       },
-      "whopAffiliateRate": "30%"
+      "whopAffiliateRate": "30%",
+      "delivery": {
+        "repos": [
+          "Agentic-Income/open-agent-stack-kit",
+          "Agentic-Income/agentic-income-skill-pack",
+          "Agentic-Income/notion-income-os",
+          "Agentic-Income/income-stream-playbooks"
+        ],
+        "visibility": "private",
+        "productPage": "/kits/all-kits-bundle",
+        "status": "built in kits/ — repo not created yet",
+        "freeAlternative": {
+          "label": "Any single kit, or the free sampler",
+          "href": "/kits/skill-pack-sampler",
+          "note": "Buy only the kit you will use this week."
+        },
+        "displayName": "All Kits Bundle"
+      }
     },
     {
       "id": "agentic-income-weekly",
@@ -846,5 +999,6 @@
     "whop": "checkout and community, not discovery: Claude Code kits on Whop show 1–6 members each. Point GitHub READMEs and Gumroad traffic at the Whop store.",
     "gumroad": "review engine: lead with the $0+ sampler and Starter Kit; paid products with traction sell at $12–79.",
     "notion": "Notion Income OS only."
-  }
+  },
+  "_delivery": "Each kit SKU ships as its own repository built from kits/ (node kits/build.mjs) and created under the Agentic-Income org by the owner with node kits/publish.mjs. delivery.productPage is the agenticincome.ai page every listing links to. Repos do not exist until publish.mjs has been run."
 }

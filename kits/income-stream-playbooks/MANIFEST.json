@@ -1,0 +1,31 @@
+{
+  "product": "income-stream-playbooks",
+  "algorithm": "sha256",
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/ci.yml": "9615efefd7ef9ee50ab6b782fe7bce2215d5180e56114729616e1effdd11e333",
+    ".github/workflows/release.yml": "a62cb66a7f8ba82468b2962fd7f51814b0c390c4c8a0cd57cca0d517b2e423b5",
+    ".gitignore": "981d10f49906eb3df9c5e922ed1aa59b5628145cbc2ef40a73df617dd21fec8b",
+    "CHANGELOG.md": "81f8f90e2fba2d37eec91a36afb7eb589396fc378a9a593ae21a139d5b804554",
+    "LICENSE.md": "11eabcae23e89f8ca15ae181b33132b4ef7ea04b0124cfd90628aa37840ea4e6",
+    "README.md": "6a425e1d6d1f0f03b0eed320cb6fb03aa2521cc9f3a3108b17cae9852f478d13",
+    "bin/streams.mjs": "fbe9a0facc3c2751726e25efee7fe8fcbdcea26d93d74dfa1c3bf5631872652d",
+    "bin/verify.mjs": "1f5c0bf59899e308a5c5c871576baab1a29acd45be9a0693b9ce2737a69a7c1d",
+    "data/fees.json": "8fb0ff64eae40d0bab2b4c83808695a18433e312eb0ba5a00e992d475727f05a",
+    "data/scorecard.template.json": "ae5c38a7c94c22f25a8c73cdcf50019f1d3a68a7a4f38bd023a0854e5dab28b7",
+    "docs/00-index.md": "cdac97ffe186209698a8cfd0eefc1f293e5cfe62b678e8b9367ae0500e2619d4",
+    "docs/00-stream-scorecard.md": "17f56bbf8ab777d90cfc3aa90499da324bfe3e755623c0dd14aff3730e04721f",
+    "docs/01-agent-as-a-service.md": "75bca026dac59ec1fcd0312633e3160f40218466be50fde8f66921deff726542",
+    "docs/02-digital-product-line.md": "b8dc07dc9f07a9e9674a23a974db1df910b0ea404da658369d7492fb0564f923",
+    "docs/03-disclosed-affiliate-publication.md": "942fb99f99b21c5e5df18ecbd8bd277b74bbb64dc24e2f5a4d7d6923fffb0468",
+    "docs/04-open-source-to-paid-edition.md": "ffa3161c7f0f3dd9c83efc3b6b2a0d58b0061c5754555b348b81a52b57c9e62f",
+    "docs/05-agent-payment-rails-and-smart-contracts.md": "4e330a4d0a1a0f7b4e965071e4f01485da4e8b2349ea4821bbada966e860a159",
+    "docs/06-trading-automation-risk-map.md": "0218993a44c999fd60dc0f0a7d3019d6e3838da12aa3bc5f7496424e2c77cac0",
+    "docs/SOURCES.md": "3996dd5e333a5084f287203259aa4f36d731c900b22d9345287985257f2d4a66",
+    "lib/claims.mjs": "c77ecc9c16cdfa35e5d91f8c4c8419dc101a256310bc3d9172fffa03398602c1",
+    "lib/manifest.mjs": "f124351b299118b00c88e42555feab0616834a43d20000cc377908a03a930744",
+    "lib/streams.mjs": "323fee655288930dba5a56b725f5a8fad7680bf0f28db57d0bb1719e5f713c96",
+    "package.json": "318531d1e76d3c1ff79577d180c284c33cc40c5878dfb9a41cecf156091404a8",
+    "test/streams.test.mjs": "0bcbf6cc9e59d1deec491a66fdd1a3267524469f88cdc9964686078298de9f08"
+  }
+}

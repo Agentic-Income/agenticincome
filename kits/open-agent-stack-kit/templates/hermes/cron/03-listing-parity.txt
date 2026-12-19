@@ -1,0 +1,1 @@
+Every Friday at 16:00, ask me to start a BrowserOS neo read-only session, then run listing-qa for every listed SKU. Deliver the pass/fail table. Do not edit listings.

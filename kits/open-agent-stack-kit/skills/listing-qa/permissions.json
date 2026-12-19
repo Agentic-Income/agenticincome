@@ -1,0 +1,22 @@
+{
+  "skill": "listing-qa",
+  "version": "0.1.0",
+  "reads": [
+    "products/storefronts/manifest.json",
+    "listing copy files",
+    "live listing pages (read tier via BrowserOS neo)"
+  ],
+  "writes": [
+    "drafts/listing-qa-*.md"
+  ],
+  "network": [
+    "whop.com, gumroad.com, notion.com (read only)"
+  ],
+  "secrets": [],
+  "outbound_actions": [],
+  "human_gate": "Every output is a draft; a person performs any send, publish, edit or payment.",
+  "never": [
+    "edit or publish a listing",
+    "change prices"
+  ]
+}
