@@ -1,0 +1,22 @@
+{
+  "skill": "comparison-draft",
+  "version": "0.1.0",
+  "reads": [
+    "official vendor pages for the named tools",
+    "payer registry"
+  ],
+  "writes": [
+    "drafts/comparison-*.md"
+  ],
+  "network": [
+    "official vendor domains for named tools"
+  ],
+  "secrets": [],
+  "outbound_actions": [],
+  "human_gate": "Every output is a draft; a person performs any send, publish, edit or payment.",
+  "never": [
+    "rank by commission",
+    "publish",
+    "insert undisclosed affiliate links"
+  ]
+}

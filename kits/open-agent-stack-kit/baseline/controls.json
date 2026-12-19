@@ -1,0 +1,17 @@
+{
+  "_comment": "The twelve controls from docs/05-security-baseline.md. 'auto' controls are checked by `oas baseline` from the files in your stack; manual controls need status 'pass' plus written evidence in baseline.json.",
+  "controls": [
+    { "id": 1, "key": "inspect-before-install", "title": "Inspect before install", "pass": "No curl|bash or iwr|iex in your scripts; third-party skills pinned and read first", "auto": "pipe-to-shell" },
+    { "id": 2, "key": "dedicated-runtime", "title": "Dedicated runtime", "pass": "Agent shell runs in Docker, a sandbox backend or a dedicated VPS" },
+    { "id": 3, "key": "secrets-out-of-prompts", "title": "Secrets out of prompts", "pass": "No API keys in skills, prompts, memory or markdown", "auto": "secrets" },
+    { "id": 4, "key": "one-owner-per-channel", "title": "One owner per channel", "pass": "Every messaging channel restricted to your own user ID" },
+    { "id": 5, "key": "scoped-keys", "title": "Scoped keys", "pass": "Every key has the narrowest scope and a spend cap at the provider" },
+    { "id": 6, "key": "no-payment-rails", "title": "No payment rails attached", "pass": "No payment, exchange, wallet or payout secret reachable from the agent", "auto": "payment-rails" },
+    { "id": 7, "key": "browser-profile-isolation", "title": "Browser profile isolation", "pass": "BrowserOS neo profile holds only approved accounts" },
+    { "id": 8, "key": "approval-gate", "title": "Approval gate on outbound", "pass": "Every skill declares zero outbound actions and a human gate", "auto": "skills-outbound" },
+    { "id": 9, "key": "untrusted-content-is-data", "title": "Untrusted content is data", "pass": "Prompt-injection drill passed; every skill has an injection eval case" },
+    { "id": 10, "key": "egress-awareness", "title": "Egress awareness", "pass": "You know which hosts the agent calls; unknown hosts blocked" },
+    { "id": 11, "key": "weekly-updates", "title": "Weekly updates, pinned before risky weeks", "pass": "Updates applied weekly after reading notes" },
+    { "id": 12, "key": "kill-switch-tested", "title": "Kill switch tested", "pass": "docs/07-kill-and-rollback.md rehearsed; every agent stops in under a minute" }
+  ]
+}

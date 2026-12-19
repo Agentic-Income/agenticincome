@@ -1,0 +1,1 @@
+Every Monday at 07:00, run the weekly-brief skill. Write the signals file, then deliver its path and the list of any signals you discarded for lack of a source to me. Do not publish.

@@ -1,0 +1,15 @@
+{
+  "product": "income-stream-playbooks",
+  "algorithm": "sha256",
+  "files": {
+    "00-README.md": "cdac97ffe186209698a8cfd0eefc1f293e5cfe62b678e8b9367ae0500e2619d4",
+    "00-stream-scorecard.md": "17f56bbf8ab777d90cfc3aa90499da324bfe3e755623c0dd14aff3730e04721f",
+    "01-agent-as-a-service.md": "75bca026dac59ec1fcd0312633e3160f40218466be50fde8f66921deff726542",
+    "02-digital-product-line.md": "b8dc07dc9f07a9e9674a23a974db1df910b0ea404da658369d7492fb0564f923",
+    "03-disclosed-affiliate-publication.md": "942fb99f99b21c5e5df18ecbd8bd277b74bbb64dc24e2f5a4d7d6923fffb0468",
+    "04-open-source-to-paid-edition.md": "ffa3161c7f0f3dd9c83efc3b6b2a0d58b0061c5754555b348b81a52b57c9e62f",
+    "05-agent-payment-rails-and-smart-contracts.md": "4e330a4d0a1a0f7b4e965071e4f01485da4e8b2349ea4821bbada966e860a159",
+    "06-trading-automation-risk-map.md": "0218993a44c999fd60dc0f0a7d3019d6e3838da12aa3bc5f7496424e2c77cac0",
+    "SOURCES.md": "3996dd5e333a5084f287203259aa4f36d731c900b22d9345287985257f2d4a66"
+  }
+}

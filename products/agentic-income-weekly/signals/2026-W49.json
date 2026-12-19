@@ -1,0 +1,46 @@
+{
+  "week": "2026-W49",
+  "researchedAt": "2026-12-04",
+  "signals": [
+    {
+      "title": "Hermes Agent v0.23.6 moves four messaging platforms to plugins and drops two memory providers",
+      "what": "Patch release dated 2026-12-01: Feishu/Lark, QQ Bot, DingTalk and Weixin now run as plugins (auto-installed for existing homes), and the ByteRover and RetainDB memory providers are removed.",
+      "why": "If a scheduled income workflow depends on either removed memory provider, it loses state on update. Check before running hermes update on a production box.",
+      "call": "do",
+      "sourceUrl": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
+      "sourceDate": "2026-12-01"
+    },
+    {
+      "title": "OpenClaw 2026.12.2 makes updates finish on tight disks and keeps the Gateway responsive",
+      "what": "Stable release: in-place updates no longer need a full copy of state, plugin advisories can no longer stall update finalization, and long provider errors or very large folders no longer hang the Gateway.",
+      "why": "Small VPS installs were the ones most likely to wedge mid-update. This is the release to pin before leaving an agent unattended for a week.",
+      "call": "do",
+      "sourceUrl": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.2",
+      "sourceDate": "2026-12-03"
+    },
+    {
+      "title": "Gemini 4 Argon list price doubled on 1 December",
+      "what": "Google's published pricing moved Gemini 4 Argon from $2.00 to $4.00 per million input tokens and from $10.00 to $20.00 per million output tokens from 2026-12-01.",
+      "why": "Any agent routed to Argon for drafting now costs twice as much per run. Re-run the cost worksheet in the Open Agent Stack Kit and move bulk jobs down a tier.",
+      "call": "do",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceDate": "2026-12-01"
+    },
+    {
+      "title": "Whop's AI-agency program category shrank 45.7% month on month",
+      "what": "Whop Trends (platform data, unaudited) shows AI automation agency programs at $1.35M across 38 sellers in the 30 days to 2026-12-02, down 45.7% on the prior 30 days, with 11% returning customers.",
+      "why": "Course-style 'start an AI agency' offers are saturating. Retention is the open flank: products that keep paying off weekly beat one-shot promises.",
+      "call": "watch",
+      "sourceUrl": "https://whop.com/trends/products/ai_automation_agency_program/",
+      "sourceDate": "2026-12-02"
+    },
+    {
+      "title": "Gemini 3.8 Flash price rises on 1 January",
+      "what": "Published pricing schedules Gemini 3.8 Flash to move from $0.75 to $1.50 per million input tokens and from $3.75 to $7.50 per million output tokens on 2027-01-01.",
+      "why": "Flash is a common bulk-tier default. Budget January runs at the new price now, or benchmark a cheaper bulk model before the change.",
+      "call": "watch",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sourceDate": "2026-10-25"
+    }
+  ]
+}

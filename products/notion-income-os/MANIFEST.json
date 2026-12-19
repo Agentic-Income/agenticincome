@@ -1,0 +1,19 @@
+{
+  "product": "notion-income-os",
+  "algorithm": "sha256",
+  "files": {
+    "00-README.md": "f19ca816fc735efa61c5bee292650f70ceb76455b6f9b09a37cdfbb98665f54b",
+    "01-build-guide.md": "38a2db088c0d8482d1b58cf6cb6d0b60c98d82a829fed622311321a551dd4679",
+    "02-property-spec.md": "3aee56be990215a1973af946007416079f36ea71655110ffa94abd896b11f9f3",
+    "03-rituals.md": "e2d821cc594744b3410a6e0ebdc557adf27da971c5288acc2b6c9a1a7cf409e8",
+    "04-filled-example.md": "b6753e921d2c123d6e0c7eb5cbb86a36b8fc402a7183f0b97a4cad3c7e1ad42c",
+    "csv/decisions.csv": "9b2d580d17697ace0a41c10ce354465752572fba28da4d641dcf737a0b883829",
+    "csv/experiments.csv": "63eb108e31d5e5d689fac00ec957677505614a10c33042f2eee68ce57dfa9e4a",
+    "csv/fee-calculator.csv": "820f0da744e82b1afbbb45f309c75b57a1cf6b9473b5794741147b2b2cf606cc",
+    "csv/leads.csv": "9f840b12507fdd56371955e0d75814a4504778a624510aed346b58f9c880be75",
+    "csv/offers.csv": "10f3fc0e2c4ecc406bf79a8b9a91d424a59d7a6c5a47f499d91cb9390753505e",
+    "csv/payers.csv": "e14d675cc4221bc70b00cb73f0ed9c8828a73a786c92809d4f04a914f98ebaf0",
+    "csv/streams.csv": "e68905577d23d6ef7ac316ef228c2aacc7d25ca18722e893a87c201da07211d5",
+    "csv/weekly-reviews.csv": "db91d1a58352991269ba0ac008e1913bfd79eece2fc946487217bd0721696c91"
+  }
+}

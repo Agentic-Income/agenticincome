@@ -624,5 +624,31 @@
     ],
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
+  },
+  "kits_product_pages": {
+    "date": "2026-12-04",
+    "route": "/kits, /kits/[slug]",
+    "scope": [
+      "app/kits/page.tsx",
+      "app/kits/[slug]/page.tsx",
+      "app/globals.css",
+      "lib/site.ts",
+      "app/sitemap.ts",
+      "lib/kit-pages.ts"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
+    "decision": "Reuse the existing card, section-band, kicker and PackInspector system rather than a new layout. Directions considered: a long-form sales page (rejected, contradicts inspect-before-you-buy), a pricing table (rejected, hides the files), and a repository-first page with quickstart and file inspector (chosen).",
+    "baseline": "New routes; no prior page to capture.",
+    "browser_checks": [
+      "Playwright Chromium, full page, 375, 768 and 1440 with reducedMotion reduce: /kits and four kit pages returned 200 and documentElement.scrollWidth equalled the viewport at every width.",
+      "web-guidelines-lint: 0 errors on changed UI files. Live Vercel Web Interface Guidelines audit applied: text-balance, tabular-nums, translate=no on commands, min-w-0, :focus-visible on new link classes. Waived: Title Case (DESIGN.md mandates sentence case) and Intl.NumberFormat (whole-dollar USD strings, consistent with the site)."
+    ],
+    "verification": "See PR body for merge-gate output.",
+    "limits": "Dark theme only (site sets color-scheme dark). Chromium only."
   }
 }

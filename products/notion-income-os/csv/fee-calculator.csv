@@ -1,0 +1,6 @@
+Channel,Percent fee,Fixed fee USD,Affiliate share,Source URL,Fee verified on,Example price USD
+Whop direct,0.027,0.30,0,https://docs.whop.com/fees,2026-10-25,49
+Whop via affiliate (40% set by seller),0.027,0.30,0.40,https://whop.com/network/pricing/,2026-12-04,49
+Gumroad direct,0.10,0.50,0,https://gumroad.com/pricing,2026-10-25,49
+Polar (merchant of record),0.05,0.50,0,https://polar.sh/docs/merchant-of-record/fees,2026-10-25,49
+Notion Marketplace,0.08,0.40,0,https://www.pocketsflow.com/blog/best-platform-to-sell-notion-templates,2026-12-04,49
