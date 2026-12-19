@@ -11,6 +11,8 @@ Read before writing or editing any listing. The `listing-qa` and `claims-gate` s
 7. **Refunds:** 30-day no-questions refund on one-time products; memberships cancel anytime, first-month refund on request (matches `products/catalog.json`).
 8. **Affiliate disclosure:** if a listing links any compensated partner, the disclosure sits next to the link.
 9. **Human gate:** a person creates every listing, sets every live price and turns on payouts. Copy in this folder is draft.
+10. **No anchors or open-ended promises.** No "save N%" against a price that was never charged, no struck-through reference prices, no "lifetime updates", "minimal effort" or "financial independence".
+11. **Quoting removed copy:** a listing may quote old claims for the editor only as `- [ ] Removed "…"` lines between `<!-- removed-claims:start -->` and `<!-- removed-claims:end -->` (see `whop-store-profile.md`). Everything else in the file is scanned.
 
 ## Whop field map
 

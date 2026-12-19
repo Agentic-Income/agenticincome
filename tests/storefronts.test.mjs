@@ -46,3 +46,34 @@ test('income-promise copy in a listing is rejected', () => {
 test('honest negations are not flagged', () => {
   assert.deepEqual(claimHits('No income figures, screenshots or testimonials. No outcome guarantees.'), []);
 });
+
+test('legacy Whop store phrases are banned outside the removed-claims block', () => {
+  for (const line of [
+    'Build AI agents that generate passive income.',
+    'Runs with minimal ongoing effort.',
+    'Your path to financial independence.',
+    'Includes lifetime updates.',
+    '$97 — Save 20%',
+    'Was ~~$121.25~~ now $97',
+  ]) assert.ok(claimHits(line).length > 0, line);
+  const doc = [
+    'Generates passive income.',
+    '<!-- removed-claims:start -->',
+    '- [ ] Removed "financial independence": outcome promise.',
+    'Save 20% today',
+    '<!-- removed-claims:end -->',
+    'Lifetime updates included.',
+  ].join('\n');
+  assert.deepEqual(claimHits(doc, { allowRemovedClaimsBlock: true }).map((h) => h.line), [1, 4, 6]);
+  assert.equal(claimHits(doc).length, 4, 'without the option, the block is scanned too');
+  assert.ok(claimHits('<!-- removed-claims:start -->\n- [ ] Removed "save 20%"', { allowRemovedClaimsBlock: true }).some((h) => h.rule === 'removed-claims'));
+});
+
+test('the Whop store profile draft is scanned and passes', () => {
+  const { listings } = loadAll();
+  assert.ok('whop-store-profile.md' in listings);
+  const text = listings['whop-store-profile.md'];
+  assert.match(text, /Recommendation: retire it/);
+  assert.deepEqual(claimHits(text, { allowRemovedClaimsBlock: true }), []);
+  assert.ok(claimHits(text).length >= 5, 'the removed-claims checklist quotes the live copy');
+});
